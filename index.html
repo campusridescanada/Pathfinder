@@ -295,9 +295,20 @@ a{color:inherit}
 .stops .dot{position:absolute;top:0;left:0;width:21px;height:21px;border-radius:50%;background:var(--card);border:5px solid var(--ai)}
 .stops li:last-child .dot{background:var(--sky);border-color:var(--sky)}
 .stops li b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
-.stops figure{margin:10px 0 0}
-.stops figure img{display:block;width:100%;height:auto;border-radius:10px}
-.stops figcaption{font-size:13px;margin-top:4px}
+.stops figure{margin:16px 0 8px;max-width:230px}
+.pc{display:block;width:100%;padding:8px 8px 0;background:#fff;border:0;border-radius:4px;box-shadow:0 10px 24px -10px rgba(10,35,66,.45),0 1px 2px rgba(10,35,66,.2);transform:rotate(-2.5deg);transition:transform .25s;cursor:zoom-in;font:inherit;text-align:left}
+.stops li:nth-child(even) .pc{transform:rotate(2deg)}
+.pc:hover,.pc:focus-visible{transform:rotate(0) translateY(-4px)}
+.pc:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.pc img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.pc span{display:block;padding:8px 2px 10px;font-size:13px;line-height:1.35;color:#33445f}
+.pc::before{content:"";position:absolute;top:-9px;left:50%;width:56px;height:18px;transform:translateX(-50%) rotate(-3deg);background:color-mix(in srgb,var(--sky) 35%,transparent)}
+.pc{position:relative}
+#lb{position:fixed;inset:0;z-index:30;background:rgba(3,13,31,.86);display:grid;place-items:center;padding:20px}
+#lb figure{margin:0;max-width:min(560px,92vw);background:#fff;padding:12px 12px 0;border-radius:6px}
+#lb img{display:block;width:100%;max-height:72vh;object-fit:contain}
+#lb figcaption{padding:10px 4px 14px;color:#0a1f3c;font-size:15px}
+#lb button{position:absolute;top:16px;right:16px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#e6f0ff;color:#0a2342;font:inherit;font-weight:700;cursor:pointer}
 @media(max-width:700px){.stops{grid-template-columns:minmax(0,1fr);gap:4px}.stops::before{left:8px;right:auto;top:8px;bottom:8px;width:5px;height:auto}.stops li{padding:0 0 18px 34px}}
 </style>
 <section class="band panel" id="about" hidden>
@@ -319,6 +330,7 @@ a{color:inherit}
     <div class="stopsw">
       <h3>My journey so far</h3>
       <ol class="stops" id="journey"></ol>
+      <p class="hint">Tap a photo to see it larger.</p>
     </div>
   </div>
 </section>
@@ -479,6 +491,8 @@ body.editing{padding-bottom:120px}
   <div id="eout"><textarea id="etext" readonly aria-label="Your changes"></textarea></div>
 </div>
 
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo"><button type="button" id="lbx">Close</button><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure></div>
+
 <script>
 {
 /* ---------- Site settings ---------- */
@@ -538,9 +552,9 @@ const BUILDS = [
 /* ---------- My journey (About): add a photo file name to show a picture under a step ---------- */
 const JOURNEY = [
   {when:"Age 10", text:"Made and sold handbags in West Africa.", photo:"", caption:""},
-  {when:"Age 16", text:"Invest Ottawa Summer Company award for an online sneaker business.", photo:"", caption:""},
-  {when:"University", text:"Founded a nonprofit teaching students how economic policy affects them. Interned in finance, worked as an epidemiology analyst with the Ottawa Hospital Research Institute (OHRI), and was published as the lead author of a study.", photo:"", caption:""},
-  {when:"Now", text:"Senior Associate, Financial Product & Innovation Lead at a Canadian export finance Crown corporation. Graduate studies at Carleton University.", photo:"", caption:""}
+  {when:"Age 16", text:"Invest Ottawa Summer Company award for an online sneaker business.", photo:"journey/age16.webp", caption:"With Jim Watson, then Mayor of Ottawa"},
+  {when:"University", text:"Founded a nonprofit teaching students how economic policy affects them. Interned in finance, worked as an epidemiology analyst with the Ottawa Hospital Research Institute (OHRI), and was published as the lead author of a study.", photo:"journey/university.webp", caption:"Meeting Justin Trudeau, then Prime Minister"},
+  {when:"Now", text:"Senior Associate, Financial Product & Innovation Lead at a Canadian export finance Crown corporation. Graduate studies at Carleton University.", photo:"journey/now.webp", caption:"Ottawa, at night"}
 ];
 /* Dated entries for the build log; newest first is automatic */
 const LOG = [
@@ -658,7 +672,20 @@ document.getElementById("contactl").innerHTML = cl.join("");
 
 /* ---------- Journey ---------- */
 document.getElementById("journey").innerHTML = JOURNEY.map(j => `<li><i class="dot"></i><b>${esc(j.when)}</b><span>${esc(j.text)}</span>${j.photo
-  ? `<figure><img src="${esc(j.photo)}" alt="${esc(j.caption || j.when)}" loading="lazy">${j.caption ? `<figcaption>${esc(j.caption)}</figcaption>` : ""}</figure>` : ""}</li>`).join("");
+  ? `<figure><button type="button" class="pc" data-src="${esc(j.photo)}" data-cap="${esc(j.caption || j.when)}"><img src="${esc(j.photo)}" alt="${esc(j.caption || j.when)}" loading="lazy" width="720" height="900">${j.caption ? `<span>${esc(j.caption)}</span>` : "<span></span>"}</button></figure>` : ""}</li>`).join("");
+{
+  const lb = document.getElementById("lb"), close = () => { lb.hidden = true; };
+  document.getElementById("journey").addEventListener("click", e => {
+    const b = e.target.closest(".pc"); if (!b) return;
+    document.getElementById("lbimg").src = b.dataset.src;
+    document.getElementById("lbimg").alt = b.dataset.cap;
+    document.getElementById("lbcap").textContent = b.dataset.cap;
+    lb.hidden = false; document.getElementById("lbx").focus();
+  });
+  document.getElementById("lbx").addEventListener("click", close);
+  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) close(); });
+}
 
 /* ---------- Blog ---------- */
 const postById = Object.fromEntries(POSTS.map(p => [p.id, p]));

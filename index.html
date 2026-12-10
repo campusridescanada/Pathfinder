@@ -77,7 +77,32 @@ a{color:inherit}
 
 <main id="home">
 <style>
-.ov{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.ov{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.ovr{display:grid;gap:14px}
+.mecard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.mecard:hover{border-color:var(--sky);transform:translateY(-2px)}
+.mecard:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.mecard img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid var(--card);box-shadow:0 0 0 2px var(--sky)}
+.mecard small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky)}
+.mecard b{display:block;font-size:22px;line-height:1.2;margin:2px 0 6px}
+.mecard span{display:block;font-size:15px;line-height:1.45;color:var(--mute)}
+.mecard em{display:inline-block;margin-top:10px;font-style:normal;font-weight:700;color:var(--sky)}
+.mecard em i{display:inline-block;font-style:normal;transition:transform .2s}
+.mecard:hover em i{transform:translateX(4px)}
+@media(max-width:520px){.mecard{grid-template-columns:minmax(0,1fr);justify-items:start}.mecard img{width:96px;height:96px}}
+.board.mdrop{display:block;padding:0}
+.mdrop summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;font-family:"Schibsted Grotesk",system-ui,sans-serif;border-radius:18px}
+.mdrop summary::-webkit-details-marker{display:none}
+.mdrop summary:focus-visible{outline:3px solid #7fb2ff;outline-offset:-3px}
+.mlab{font-size:18px;font-weight:800;color:#fff}
+.mlast{flex:1;min-width:0;font-size:14px;color:#8fb0de;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{flex:none;color:#fff;transition:transform .25s}
+.mdrop[open] .chev{transform:rotate(180deg)}
+.board.mdrop[open]{padding-bottom:16px}
+.mdrop .bhd,.mdrop #board-mini,.mdrop .more{margin:0 16px}
+.mdrop .bhd,.mdrop .row{grid-template-columns:5.4em minmax(0,1fr) auto}
+.mdrop .bhd span:nth-child(3),.mdrop .row .ln{display:none}
+@media(min-width:981px){.hrow .me{display:none}}
 @media(max-width:980px){.ov{grid-template-columns:minmax(0,1fr)}}
 .ovl{display:grid;gap:18px;align-content:start}
 .ov h1{font-size:clamp(36px,4.4vw,56px);line-height:1.04}
@@ -156,12 +181,18 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
       <div class="minis" id="minis" aria-label="Builds"></div>
       <div class="next" id="upnext"></div>
     </div>
-    <div class="board">
-      <header><h2>Milestones</h2><span>Latest, newest first</span></header>
-      <div class="bhd"><span>Date</span><span>Milestone</span><span>Project</span><span>Status</span></div>
-      <div id="board-mini"></div>
-      <div class="more"><span>Next milestone in about two weeks</span><a href="#log">All milestones &rarr;</a></div>
-    </div>
+    <aside class="ovr">
+      <a class="mecard" href="#about">
+        <img src="me.webp" alt="Desmond Anuku" width="132" height="132">
+        <div><small>About me</small><b>Desmond Anuku</b><span>Financial Product &amp; Innovation Lead. Researcher, fintech developer and automator, based in Ottawa.</span><em>My story and journey <i aria-hidden="true">&rarr;</i></em></div>
+      </a>
+      <details class="board mdrop" id="mdrop">
+        <summary><span class="mlab">Milestones</span><span class="mlast" id="mlast"></span><svg class="chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="bhd"><span>Date</span><span>Milestone</span><span>Project</span><span>Status</span></div>
+        <div id="board-mini"></div>
+        <div class="more"><span>Next milestone in about two weeks</span><a href="#log">All milestones &rarr;</a></div>
+      </details>
+    </aside>
   </div>
 </section>
 
@@ -694,7 +725,9 @@ document.getElementById("chips").addEventListener("click", e => {
 const LINE = {ai:"AI products", finance:"Finance", site:"Pathfinder"};
 const logSorted = LOG.slice().sort((a,b) => b.date.localeCompare(a.date));
 const boardRows = list => list.map((l,i) => `<a class="row" style="--i:${i}" href="${esc(l.link || "#overview")}"><time>${fmt(l.date)}</time><span class="dest"><b>${esc(l.title)}</b>${l.note ? `<small>${esc(l.note)}</small>` : ""}</span><span class="ln ${esc(l.line)}"><i></i>${esc(l.project || LINE[l.line] || "")}</span><span class="st">${esc(l.status || "Done")}</span></a>`).join("");
-document.getElementById("board-mini").innerHTML = boardRows(logSorted.slice(0, 5));
+document.getElementById("board-mini").innerHTML = boardRows(logSorted.slice(0, 4));
+document.getElementById("mlast").textContent = logSorted.length ? "Latest: " + logSorted[0].title : "";
+document.getElementById("mdrop").addEventListener("toggle", e => { if (e.target.open) track("milestones_open"); });
 document.getElementById("board-full").innerHTML = boardRows(logSorted);
 function animateBoard(){
   const el = document.getElementById("board-full");

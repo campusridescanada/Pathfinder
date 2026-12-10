@@ -4,206 +4,241 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pathfinder by Desmond Anuku</title>
-<meta name="claude:search" content="A personal portfolio website for building AI tools and finance research in public. A route map at the top shows each build as a station, with lines linking projects that build on earlier ones; each build opens a full case study with what it does, how it works, what broke and what comes next. Clean white page with emerald and pink colour blocks, like a developer portfolio or build-in-public changelog.">
-<meta name="description" content="Pathfinder: Desmond Anuku builds AI tools for finance and publishes equity research. A new build or upgrade every two weeks.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0b'/%3E%3Cpath d='M7 24c6 0 5-8 10-8s4-8 8-8' fill='none' stroke='%2300a86b' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='8' r='3.5' fill='%23ffd6e0'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A personal portfolio website for building AI tools and finance research in public, laid out like a journey app. Tabs switch between an overview with a route map of builds, boarding-pass cards for each build, a departures board of releases, a blog with email alerts, and an About page with the owner's journey as train stops. Dark blue and light blue, like a transit or flight app.">
+<meta name="description" content="Pathfinder: Desmond Anuku builds AI tools for finance and publishes equity research. A new release every two weeks.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a2342'/%3E%3Cpath d='M7 24c6 0 5-8 10-8s4-8 8-8' fill='none' stroke='%237fb2ff' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='8' r='3.5' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE  occasion: a personal site read by recruiters at banks and AI labs; confident, tidy, specific
-   IDEA   a transit route map: every build is a station, and later builds branch from or merge earlier ones
-   PICTURE the build map, finance line in emerald and AI line in black, each shipped build a station
-   COLOUR white ground, emerald #00a86b, pale pink #ffd6e0 block, black ink; night #04140d
-   TYPE   Schibsted Grotesk 800 for display, Schibsted Grotesk for text
-   LAYOUT name across the top, map full width in a pink block beneath; each build opens as its own case-study page */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eef5f1);--mute:light-dark(#4b524e,#a7b8af);--em:light-dark(#00a86b,#1fc489);--emd:light-dark(#007a4e,#1fc489);--pink:light-dark(#ffd6e0,#2c1820);--line:light-dark(#e2e6e3,#1b3328);--card:light-dark(#ffffff,#081d14);--ai:light-dark(#0b0b0b,#eef5f1)}
+/* VOICE  occasion: a personal site for recruiters at banks and AI labs; calm, precise, a little playful
+   IDEA   a journey app: builds are routes, releases are departures, the owner's life is a line of stops
+   PICTURE the route map beside a live-style departures board
+   COLOUR light blue ground, deep navy ink and board, one bright sky blue for the finance line and actions
+   TYPE   Schibsted Grotesk for everything; IBM Plex Mono only on the departures board
+   LAYOUT app bar with tabs; each tab is one screen-sized panel instead of one long scroll */
+:root{color-scheme:light dark;--bg:light-dark(#f2f7fe,#061428);--card:light-dark(#ffffff,#0b1f3d);--ink:light-dark(#0a1f3c,#e6f0ff);--mute:light-dark(#4b5f7c,#9db2d3);--line:light-dark(#d5e2f4,#1b3459);--light:light-dark(#dceaff,#102a50);--sky:light-dark(#2f6fde,#7fb2ff);--ai:light-dark(#0a2342,#cfe2ff);--navy:light-dark(#0a2342,#030d1f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(28px,4vw,40px)}
 a{color:inherit}
-.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(4vw,16px)}
 .scroll{overflow-x:auto}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;font-size:15px;border:1.5px solid var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.btn svg{width:14px;height:14px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:10px max(5vw,16px);max-width:none}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.appbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.appbar .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px max(4vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand svg{width:34px;height:34px;flex:none}
-.brand b{display:block;font-weight:800;font-size:19px;line-height:1.1;letter-spacing:-.01em}
+.brand b{display:block;font-weight:800;font-size:19px;line-height:1.1}
 .brand small{display:block;font-size:13px;color:var(--mute);line-height:1.2}
-nav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
-nav ul a{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:500}
-nav ul a:hover,nav ul a:focus-visible{background:var(--pink);outline:none}
+.tabs{display:flex;gap:4px;background:var(--light);border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs a[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(10,35,66,.15)}
+.tabs a:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+.appbar .ct{min-height:42px}
+@media(max-width:720px){.appbar .ct{display:none}.tabs{order:3;width:100%;justify-content:space-between}.tabs a{padding:0 10px;font-size:14px}}
 </style>
-<nav><div class="in">
-  <a class="brand" href="#top" aria-label="Pathfinder home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--ink)"/><path d="M7 24c6 0 5-8 10-8s4-8 8-8" fill="none" stroke="#00a86b" stroke-width="3.5" stroke-linecap="round"/><circle cx="7" cy="24" r="2.5" fill="var(--bg)"/><circle cx="25" cy="8" r="3.5" fill="#ffd6e0"/></svg><span><b id="brandName">Pathfinder</b><small>Desmond Anuku</small></span></a>
-  <ul><li><a href="#builds">Builds</a></li><li><a href="#log">Log</a></li><li><a href="#blog">Blog</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
-</div></nav>
+<header class="appbar"><div class="in">
+  <a class="brand" href="#overview" aria-label="Pathfinder overview"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a2342"/><path d="M7 24c6 0 5-8 10-8s4-8 8-8" fill="none" stroke="#7fb2ff" stroke-width="3.5" stroke-linecap="round"/><circle cx="7" cy="24" r="2.5" fill="#ffffff"/><circle cx="25" cy="8" r="3.5" fill="#ffffff"/></svg><span><b id="brandName">Pathfinder</b><small>Desmond Anuku</small></span></a>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#overview" data-tab="overview">Home</a>
+    <a href="#builds" data-tab="builds">Builds</a>
+    <a href="#log" data-tab="log">Departures</a>
+    <a href="#blog" data-tab="blog">Blog</a>
+    <a href="#about" data-tab="about">About</a>
+  </nav>
+  <a class="btn ct" href="#contact">Contact</a>
+</div></header>
 
 <main id="home">
 <style>
-#top{scroll-margin-top:100px}
-.hero{padding-bottom:0}
-.hero h1{font-size:clamp(44px,8vw,88px);line-height:.98}
-.hero .lead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-top:18px}
-.hero p{font-size:clamp(18px,2vw,21px);margin:0;max-width:34em}
-.tally{display:flex;gap:28px;justify-content:flex-end;flex-wrap:wrap}
+.ov{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:stretch}
+@media(max-width:980px){.ov{grid-template-columns:minmax(0,1fr)}}
+.ovl{display:grid;gap:18px;align-content:start}
+.ov h1{font-size:clamp(40px,5.6vw,68px);line-height:1}
+.ov .lead{margin:0;font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:36em}
+.tally{display:flex;gap:26px;flex-wrap:wrap}
 .tally div{font-size:14px;color:var(--mute)}
-.tally b{display:block;font-size:40px;line-height:1;color:var(--ink);font-weight:800}
-.tally .g b{color:var(--emd)}
-.next{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:22px;padding:12px 16px;border:1.5px solid var(--ink);border-radius:12px;width:fit-content;max-width:100%}
-.next span{font-size:14px;color:var(--mute)}
-.next a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--em)}
-.next i{width:12px;height:12px;border-radius:50%;border:3px solid var(--em);flex:none}
-@media(max-width:760px){.hero .lead{grid-template-columns:minmax(0,1fr)}.tally{justify-content:flex-start}}
-.mapband{background:var(--pink);margin-top:clamp(28px,4vw,48px);padding-block:22px 18px}
-.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:6px}
+.tally b{display:block;font-size:34px;line-height:1;color:var(--ink);font-weight:800}
+.tally .g b{color:var(--sky)}
+.next{display:none}
+.mapcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 10px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
 .key span{display:inline-flex;align-items:center;gap:8px}
-.key i{display:inline-block;width:26px;height:6px;border-radius:3px;background:var(--em)}
+.key i{display:inline-block;width:24px;height:6px;border-radius:3px;background:var(--sky)}
 .key i.ai{background:var(--ai)}
-.key i.o{width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
-.key i.f{width:14px;height:14px;border-radius:50%;background:var(--ink)}
-.map{position:relative;height:300px;min-width:760px}
+.map{position:relative;height:250px;min-width:600px}
+@media(max-width:700px){.map{min-width:0}}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
-.map text{font:500 14px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--pink);stroke-width:5px}
-.map text.s{font-size:13px;fill:var(--mute)}
+.map text{font:600 14px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px}
+.map text.s{font-weight:500;font-size:13px;fill:var(--mute)}
 .map a{cursor:pointer}
 .map a:hover circle,.map a:focus-visible circle{stroke-width:8}
 .map a:focus{outline:none}
-.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+.hint{font-size:13px;color:var(--mute);margin:2px 0 0}
+.board{background:var(--navy);color:#cfe2ff;border-radius:18px;padding:18px;display:flex;flex-direction:column;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.board header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-family:"Schibsted Grotesk",system-ui,sans-serif}
+.board header h2{font-size:24px;color:#fff}
+.board header span{font-size:13px;color:#8fb0de}
+.bhd,.row{display:grid;grid-template-columns:6.2em minmax(0,1fr) 8.4em 5.6em;gap:12px;align-items:center}
+.bhd{font-size:12px;color:#7f9cc6;text-transform:uppercase;letter-spacing:.06em;padding:0 10px 6px;border-bottom:1px solid #1e3a66}
+.row{padding:12px 10px;border-bottom:1px solid #16315a;font-size:14px}
+.row time{color:#fff;font-weight:600;white-space:nowrap}
+.row .dest b{display:block;color:#fff;font-weight:600}
+.row .dest small{display:block;color:#8fb0de;font-size:12.5px;margin-top:2px;font-family:"Schibsted Grotesk",system-ui,sans-serif}
+.ln{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px}
+.ln i{width:10px;height:10px;border-radius:50%;background:#7fb2ff}
+.ln.ai i{background:#fff}
+.ln.site i{background:#3b6fc2}
+.st{justify-self:end;font-size:12px;font-weight:600;color:#0a2342;background:#cfe2ff;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.flip .row{animation:flap .5s both;animation-delay:calc(var(--i) * 70ms);transform-origin:50% 0}
+@keyframes flap{from{opacity:0;transform:perspective(500px) rotateX(-80deg)}to{opacity:1;transform:none}}
+.board .more{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:14px;color:#8fb0de}
+.board .more a{color:#fff;font-weight:700}
+@media(max-width:560px){.bhd{display:none}.row{grid-template-columns:5.2em minmax(0,1fr);row-gap:6px}.row .ln{grid-column:2}.row .st{grid-column:1;grid-row:2;justify-self:start}}
 </style>
-<header class="band hero" id="top">
-  <div class="in">
-    <h1>AI and finance,<br>built in public.</h1>
-    <div class="lead">
-      <p>I build AI tools for finance and write equity research, then ship them here. Each build is live, linked and written up, and later builds grow out of earlier ones.</p>
+<section class="band panel" id="overview">
+  <div class="in ov">
+    <div class="ovl">
+      <h1>AI and finance,<br>built in public.</h1>
+      <p class="lead">I build AI tools for finance and write equity research, then ship them here. Each build is live, linked and written up, and later builds grow out of earlier ones.</p>
       <div class="tally" id="tally"></div>
+      <div class="next" id="upnext"></div>
+      <div class="mapcard">
+        <div class="key"><span><i></i>Finance line</span><span><i class="ai"></i>AI products line</span></div>
+        <div class="scroll"><div class="map"><svg id="mapsvg" role="img" aria-label="Route map of builds"></svg></div></div>
+        <p class="hint">Select a station to open its write-up.</p>
+      </div>
     </div>
-    <div class="next" id="upnext"></div>
-  </div>
-  <div class="band mapband">
-    <div class="in">
-      <div class="key"><span><i></i>Finance line</span><span><i class="ai"></i>AI products line</span><span><i class="f"></i>Shipped build</span></div>
-      <div class="scroll"><div class="map"><svg id="mapsvg" role="img" aria-label="Map of builds and how they connect"></svg></div></div>
-      <p class="hint">Select a station to open its write-up.</p>
+    <div class="board">
+      <header><h2>Departures</h2><span>Latest releases</span></header>
+      <div class="bhd"><span>Date</span><span>Destination</span><span>Line</span><span></span></div>
+      <div id="board-mini"></div>
+      <div class="more"><span>Next departure in about two weeks</span><a href="#log">Full board &rarr;</a></div>
     </div>
   </div>
-</header>
+</section>
 
 <style>
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:20px}
+.phead p{margin:6px 0 0;color:var(--mute);max-width:40em}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.chips button:focus-visible{outline:3px solid var(--em);outline-offset:2px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.card.live{border-color:var(--ink)}
+.chips button,.navb{font:inherit;font-size:15px;font-weight:600;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible,.navb:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.navb{width:42px;padding:0;font-size:18px}
+.cards{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.card{flex:0 0 min(560px,88%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
+.thumb{display:block;background:var(--light);padding:16px 16px 4px}
+.thumb img{display:block;width:100%;height:auto}
+.tart{position:relative;display:block;aspect-ratio:1760/1220;margin:-16px -16px -4px;overflow:hidden}
+.tart svg{position:absolute;inset:0;width:100%;height:100%}
+.cover{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:4px;padding:20px}
+.cover b{position:relative;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.02em;background:var(--card);padding:2px 10px;border-radius:8px}
+.cover span{position:relative;font-size:14px;color:var(--mute)}
+.card .stub{display:flex;flex-direction:column;gap:10px;padding:18px 20px 20px;border-top:2px dashed var(--line);position:relative}
+.card .stub::before,.card .stub::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg)}
+.card .stub::before{left:-11px}.card .stub::after{right:-11px}
 .card .top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute)}
-.pill{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink);font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--ink)}
 .pill::before{content:"";width:10px;height:10px;border-radius:50%;border:2.5px solid currentColor}
-.pill.live{color:var(--emd)}.pill.live::before{background:currentColor}
+.pill.live{color:var(--sky)}.pill.live::before{background:currentColor}
 .card h3{font-size:24px}
-.tr{font-size:14px;font-weight:700;color:var(--emd)}
+.tr{font-size:14px;font-weight:700;color:var(--sky)}
 .tr.ai{color:var(--ink)}
 .card p{margin:0;color:var(--mute)}
 .card ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
 .on{font-size:14px;color:var(--mute)}
 .on a{font-weight:700;color:var(--ink)}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--em);color:#04140d;font-weight:700;text-decoration:none;font-size:15px}
-.btn.alt{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.btn svg{width:14px;height:14px;flex:none}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
 </style>
-<section class="band" id="builds">
+<section class="band panel" id="builds" hidden>
   <div class="in">
-    <div class="head"><h2>Builds</h2><div class="chips" id="chips" role="group" aria-label="Filter builds">
-      <button type="button" data-f="all" aria-pressed="true">All</button>
-      <button type="button" data-f="finance" aria-pressed="false">Finance</button>
-      <button type="button" data-f="ai" aria-pressed="false">AI products</button>
-          </div></div>
+    <div class="phead"><div><h2>Builds</h2><p>Every build is a route: live, linked and written up.</p></div>
+      <div class="chips" id="chips" role="group" aria-label="Filter builds">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="finance" aria-pressed="false">Finance</button>
+        <button type="button" data-f="ai" aria-pressed="false">AI products</button>
+        <button type="button" class="navb" data-scroll="-1" aria-label="Previous build">&larr;</button>
+        <button type="button" class="navb" data-scroll="1" aria-label="Next build">&rarr;</button>
+      </div>
+    </div>
     <div class="cards" id="cards"></div>
   </div>
 </section>
 
 <style>
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
-@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
-.rules{background:var(--em);color:#04140d}
-.rules h2{margin-bottom:18px}
-.rules ol{margin:0;padding:0;list-style:none;display:grid;gap:14px}
-.rules li{display:grid;grid-template-columns:2.2em minmax(0,1fr);font-size:17px}
-.rules li b{font-size:22px;font-weight:800}
-.rules li strong{font-weight:700}
-.log h2{margin-bottom:18px}
-.log ol{list-style:none;margin:0;padding:0}
-.log li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
-.log li:last-child{border-bottom:1px solid var(--line)}
-.log time{font-weight:800;font-size:18px;white-space:nowrap}
-.log li span{color:var(--mute)}
-.log li b{color:var(--ink);font-weight:700}
+.logp{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.logp{grid-template-columns:minmax(0,1fr)}}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.rules h3{font-size:20px;margin-bottom:12px}
+.rules ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.rules li{display:grid;grid-template-columns:2em minmax(0,1fr);font-size:15px;color:var(--mute)}
+.rules li b{font-size:18px;color:var(--sky)}
+.rules li strong{color:var(--ink)}
 </style>
-<section class="split" id="log">
-  <div class="band rules">
-    <div class="in">
-      <h2>How this site works</h2>
+<section class="band panel" id="log" hidden>
+  <div class="in logp">
+    <div class="board">
+      <header><h2>Departures</h2><span>Every release, newest first</span></header>
+      <div class="bhd"><span>Date</span><span>Destination</span><span>Line</span><span></span></div>
+      <div id="board-full"></div>
+      <div class="more"><span>Next departure in about two weeks</span></div>
+    </div>
+    <div class="rules">
+      <h3>How this line runs</h3>
       <ol>
         <li><b>1</b><span><strong>A release every two weeks.</strong> A new build, or a real upgrade to an old one.</span></li>
         <li><b>2</b><span><strong>Everything is live.</strong> A working link, the code where it can be shared, and a write-up.</span></li>
-        <li><b>3</b><span><strong>Builds compound.</strong> Later tools reuse the models, data and agents of earlier ones, so the map keeps branching.</span></li>
+        <li><b>3</b><span><strong>Builds compound.</strong> Later tools reuse the models, data and agents of earlier ones.</span></li>
         <li><b>4</b><span><strong>What broke is part of the write-up.</strong> Failure cases, limits and the checks a person still has to do.</span></li>
       </ol>
-    </div>
-  </div>
-  <div class="band log">
-    <div class="in">
-      <h2>Build log</h2>
-      <ol id="logl"></ol>
     </div>
   </div>
 </section>
 
 <style>
-.bgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 40px;align-items:start}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
 @media(max-width:860px){.bgrid{grid-template-columns:minmax(0,1fr)}}
-.bintro{margin:6px 0 0;color:var(--mute);font-size:17px;max-width:36em}
 .posts{display:grid;gap:14px}
-.post{display:block;border:1.5px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;background:var(--card)}
-.post:hover{border-color:var(--ink)}
-.post:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.post{display:block;border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;background:var(--card)}
+.post:hover{border-color:var(--sky)}
+.post:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .post .pm{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
-.post .pm b{color:var(--emd)}
+.post .pm b{color:var(--sky)}
 .post h3{font-size:22px;margin:8px 0 6px}
 .post p{margin:0;color:var(--mute)}
-.empty{border:1.5px dashed var(--line);border-radius:14px;padding:26px}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:26px;background:var(--card)}
 .empty h3{font-size:22px;margin-bottom:6px}
 .empty p{margin:0;color:var(--mute)}
 .bside{display:grid;gap:14px}
-.bside>div{border-radius:14px;padding:20px}
-.bside .sub{background:var(--pink)}
-.bside .wr{background:var(--em);color:#04140d}
-.bside .wr .btn.alt{border-color:#04140d;color:#04140d}
+.bside>div{border-radius:18px;padding:20px}
+.bside .sub{background:var(--light)}
+.bside .wr{background:var(--navy);color:#e6f0ff}
+.bside .wr .btn{background:#e6f0ff;color:#0a2342;border-color:#e6f0ff}
 .bside h3{font-size:21px;margin-bottom:6px}
 .bside p{margin:0 0 12px}
 .nf label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
 .nf label small{font-weight:400;color:var(--mute)}
-.nf input,.nf select,.nf textarea{width:100%;font:inherit;font-size:16px;min-height:44px;padding:10px 12px;border:1.5px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+.nf input,.nf select,.nf textarea{width:100%;font:inherit;font-size:16px;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 .nf textarea{min-height:260px;resize:vertical;line-height:1.5}
-.nf input:focus-visible,.nf select:focus-visible,.nf textarea:focus-visible{outline:3px solid var(--em);outline-offset:1px}
-.nf .row{display:flex;flex-wrap:wrap;gap:8px}
-.nf .row input{flex:1 1 200px;width:auto}
-.nf button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}
+.nf input:focus-visible,.nf select:focus-visible,.nf textarea:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+.nf .row2{display:flex;flex-wrap:wrap;gap:8px}
+.nf .row2 input{flex:1 1 200px;width:auto}
+.nf button.btn{font:inherit;font-weight:700;cursor:pointer}
 .nf button.btn:disabled{opacity:.6;cursor:wait}
 .nf .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}
 .nf .chk input{width:22px;min-height:22px;height:22px;margin:2px 0 0;flex:none;padding:0}
@@ -213,9 +248,9 @@ nav ul a:hover,nav ul a:focus-visible{background:var(--pink);outline:none}
 .wc{font-size:14px;color:var(--mute);margin-top:6px}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
-<section class="band blog" id="blog">
+<section class="band panel" id="blog" hidden>
   <div class="in">
-    <div class="head"><div><h2>Blog</h2><p class="bintro">Short pieces on finance and AI, from me and from industry leaders.</p></div></div>
+    <div class="phead bhead"><div><h2>Blog</h2><p>Short pieces on finance and AI, from me and from industry leaders.</p></div></div>
     <div class="bgrid">
       <div class="posts" id="posts"></div>
       <aside class="bside">
@@ -226,14 +261,14 @@ nav ul a:hover,nav ul a:focus-visible{background:var(--pink);outline:none}
             <input type="hidden" name="form-name" value="subscribe">
             <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
             <label for="sub-email">Email</label>
-            <div class="row"><input id="sub-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com"><button class="btn" type="submit">Set up alert</button></div>
+            <div class="row2"><input id="sub-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com"><button class="btn" type="submit">Set up alert</button></div>
             <p class="fmsg" role="status"></p>
           </form>
         </div>
         <div class="wr">
           <h3>Write for Pathfinder</h3>
           <p id="wr-text">Have something to say about finance or AI? Pitch me your idea. If it's a fit, you send the piece, I review it, and it goes up here with your name.</p>
-          <a class="btn alt" id="wr-btn" href="#contact">Pitch an idea</a>
+          <a class="btn" id="wr-btn" href="#contact">Pitch an idea</a>
         </div>
       </aside>
     </div>
@@ -241,35 +276,39 @@ nav ul a:hover,nav ul a:focus-visible{background:var(--pink);outline:none}
 </section>
 
 <style>
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px 56px;align-items:start}
-@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
-.about p{margin:0 0 14px;font-size:17px}
-.focus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.ahero{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:22px 32px;align-items:start}
+@media(max-width:980px){.ahero{grid-template-columns:auto minmax(0,1fr)}.focus{grid-column:1/-1}}
+@media(max-width:600px){.ahero{grid-template-columns:minmax(0,1fr)}}
+.ahero img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--line)}
+.ahero h2{margin-bottom:10px}
+.ahero p{margin:0 0 12px;font-size:17px}
+.focus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
 @media(max-width:520px){.focus{grid-template-columns:minmax(0,1fr)}}
-.focus div{background:var(--pink);border-radius:12px;padding:16px}
-.focus b{display:block;font-size:17px;margin-bottom:4px}
-.focus span{font-size:15px;color:var(--mute)}
-.ahead{display:flex;align-items:center;gap:16px}
-.ahead img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--line)}
-.path{list-style:none;padding:0;margin:22px 0 0;position:relative}
-.path::before{content:"";position:absolute;left:7px;top:8px;bottom:34px;border-left:3px dotted var(--em)}
-.path li{position:relative;padding:0 0 18px 30px;font-size:15px;color:var(--mute)}
-.path li::before{content:"";position:absolute;left:0;top:4px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:3px solid var(--em)}
-.path li:last-child::before{background:var(--em)}
-.path li b{display:block;color:var(--ink);font-size:16px}
-.path figure{margin:10px 0 0;max-width:280px}
-.path figure img{display:block;width:100%;height:auto;border-radius:10px}
-.path figcaption{font-size:13px;margin-top:4px}
+.focus div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.focus b{display:block;font-size:16px;margin-bottom:2px}
+.focus span{font-size:14px;color:var(--mute)}
+.stopsw{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 10px}
+.stopsw h3{font-size:20px;margin-bottom:16px}
+.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;position:relative}
+.stops::before{content:"";position:absolute;left:8px;right:8px;top:8px;height:5px;border-radius:3px;background:var(--sky)}
+.stops li{position:relative;padding-top:30px;font-size:15px;color:var(--mute)}
+.stops .dot{position:absolute;top:0;left:0;width:21px;height:21px;border-radius:50%;background:var(--card);border:5px solid var(--ai)}
+.stops li:last-child .dot{background:var(--sky);border-color:var(--sky)}
+.stops li b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.stops figure{margin:10px 0 0}
+.stops figure img{display:block;width:100%;height:auto;border-radius:10px}
+.stops figcaption{font-size:13px;margin-top:4px}
+@media(max-width:700px){.stops{grid-template-columns:minmax(0,1fr);gap:4px}.stops::before{left:8px;right:auto;top:8px;bottom:8px;width:5px;height:auto}.stops li{padding:0 0 18px 34px}}
 </style>
-<section class="band" id="about">
-  <div class="in about">
-    <div>
-      <div class="ahead"><img src="me.webp" alt="Desmond Anuku" width="76" height="76" loading="lazy"><h2>About</h2></div>
-      <ul class="path" id="journey"></ul>
-    </div>
-    <div>
-      <p>I was born in West Africa, grew up in Ottawa, and have been building small businesses since I was ten. Today I work on financial products &amp; innovation, and a large part of that work is bringing AI into how products are built, measured and run.</p>
-      <p>Pathfinder is where I do that in the open: tools that read filings, model companies and automate analyst work, with the checks a real institution would need before trusting them. A pathfinder goes first so others can follow; that is the kind of leader I want to be. Projects here are personal work, not my employer's.</p>
+<section class="band panel" id="about" hidden>
+  <div class="in">
+    <div class="ahero">
+      <img src="me.webp" alt="Desmond Anuku" width="92" height="92" loading="lazy">
+      <div>
+        <h2>About</h2>
+        <p>I was born in West Africa, grew up in Ottawa, and have been building small businesses since I was ten. Today I work on financial products &amp; innovation, and a large part of that work is bringing AI into how products are built, measured and run.</p>
+        <p>Pathfinder is where I do that in the open: tools that read filings, model companies and automate analyst work, with the checks a real institution would need before trusting them. A pathfinder goes first so others can follow; that is the kind of leader I want to be. Projects here are personal work, not my employer's.</p>
+      </div>
       <div class="focus">
         <div><b>Equity research</b><span>Sector initiations, three-year models, valuation and comps.</span></div>
         <div><b>Agentic workflows</b><span>Multi-agent systems that do analyst work end to end.</span></div>
@@ -277,20 +316,24 @@ nav ul a:hover,nav ul a:focus-visible{background:var(--pink);outline:none}
         <div><b>AI product management</b><span>Shipping AI into real workflows and measuring the result.</span></div>
       </div>
     </div>
+    <div class="stopsw">
+      <h3>My journey so far</h3>
+      <ol class="stops" id="journey"></ol>
+    </div>
   </div>
 </section>
 </main>
 
 <style>
-.case .chead{background:var(--pink)}
+.case .chead{background:var(--light)}
 .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;text-decoration:none;margin-bottom:10px}
-.back:focus-visible{outline:3px solid var(--em);outline-offset:2px;border-radius:6px}
+.back:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
 .case .meta{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:14px}
-.case h1{font-size:clamp(34px,5.5vw,60px);max-width:18em}
+.case h1{font-size:clamp(34px,5vw,58px);max-width:18em}
 .case .clede{font-size:clamp(18px,2vw,21px);max-width:40em;margin:16px 0 20px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px;margin-top:22px}
-.stats div{background:var(--bg);border-radius:12px;padding:16px}
-.stats b{display:block;font-size:clamp(30px,4vw,42px);line-height:1;font-weight:800;color:var(--emd);white-space:nowrap}
+.stats div{background:var(--card);border-radius:14px;padding:16px}
+.stats b{display:block;font-size:clamp(30px,4vw,42px);line-height:1;font-weight:800;color:var(--sky);white-space:nowrap}
 .stats span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
 .cbody{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px 56px;align-items:start}
 @media(max-width:860px){.cbody{grid-template-columns:minmax(0,1fr)}}
@@ -299,62 +342,48 @@ nav ul a:hover,nav ul a:focus-visible{background:var(--pink);outline:none}
 .sec h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:10px}
 .sec p{margin:0;font-size:17px;max-width:42em}
 .sec ul,.sec ol{margin:0;padding-left:20px;font-size:17px;max-width:42em;display:grid;gap:6px}
-.sec.call p{font-size:clamp(20px,2.4vw,26px);font-weight:500;line-height:1.35;border-left:5px solid var(--em);padding-left:16px}
+.sec.call p{font-size:clamp(20px,2.4vw,26px);font-weight:500;line-height:1.35;border-left:5px solid var(--sky);padding-left:16px}
 .side{display:grid;gap:14px;position:sticky;top:90px}
 @media(max-width:860px){.side{position:static}}
-.box{border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .box h3{font-size:16px;margin-bottom:8px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:14px;padding:4px 10px;border-radius:999px;background:var(--pink)}
+.tags span{font-size:14px;padding:4px 10px;border-radius:999px;background:var(--light)}
 .rel{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .rel a{display:flex;align-items:center;gap:8px;min-height:36px;font-weight:700;text-decoration:none}
-.rel a:hover{text-decoration:underline}
-.rel i{width:10px;height:10px;border-radius:50%;border:2.5px solid var(--em);flex:none}
-.rel i.f{background:var(--em)}
-.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center}
-@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
-.pv{margin:0;display:grid;gap:12px}
-.frame{background:var(--bg);border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(0,0,0,.45)}
-.bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1.5px solid var(--ink)}
-.bar i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink)}
-.bar span{margin-left:8px;flex:1;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:6px;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.screen{position:relative;aspect-ratio:4/3;background:var(--bg)}
-.screen img,.screen iframe,.screen svg{position:absolute;inset:0;width:100%;height:100%;border:0}
-.screen img{object-fit:contain;padding:12px}
-.shotlink{position:absolute;inset:0;display:block;color:inherit;text-decoration:none}
-.shotlink:focus-visible{outline:3px solid var(--em);outline-offset:-3px}
-.cover{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:4px;padding:20px}
-.cover b{position:relative;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.02em;background:var(--bg);padding:2px 10px;border-radius:8px}
-.cover span{position:relative;font-size:14px;color:var(--mute)}
-.pv .links{padding-top:0}
-.pv button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}
-.solo a{display:block;border-radius:12px}
-.solo a:focus-visible{outline:3px solid var(--em);outline-offset:4px}
-.solo img{display:block;width:100%;height:auto;transition:transform .25s}
-.solo a:hover img{transform:translateY(-3px)}
-.thumb{display:block;margin:-8px -8px 4px;background:var(--pink);border-radius:10px;padding:14px 14px 6px}
-.thumb img{display:block;width:100%;height:auto}
-.tart{position:relative;display:block;aspect-ratio:1760/1220;margin:-14px -14px -6px;border-radius:10px;overflow:hidden}
-.tart svg{position:absolute;inset:0;width:100%;height:100%}
-.pvnote{margin:0;font-size:14px;color:var(--mute)}
+.rel i{width:10px;height:10px;border-radius:50%;border:2.5px solid var(--sky);flex:none}
+.rel i.f{background:var(--sky)}
 .pn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:20px;border-top:1.5px solid var(--ink)}
 .pn a{display:flex;flex-direction:column;min-height:44px;text-decoration:none;max-width:48%}
 .pn a span{font-size:13px;color:var(--mute)}
 .pn a b{font-size:17px}
 .pn a.r{text-align:right;margin-left:auto}
-</style>
-<section id="case" class="case" hidden></section>
-
-<style>
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.pv{margin:0;display:grid;gap:12px}
+.frame{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(10,35,66,.5)}
+.bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1.5px solid var(--ink)}
+.bar i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink)}
+.bar span{margin-left:8px;flex:1;font-size:13px;color:var(--mute);background:var(--light);border-radius:6px;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.screen{position:relative;aspect-ratio:4/3;background:var(--card)}
+.screen img,.screen iframe,.screen svg{position:absolute;inset:0;width:100%;height:100%;border:0}
+.shotlink{position:absolute;inset:0;display:block;color:inherit;text-decoration:none}
+.solo a{display:block;border-radius:12px}
+.solo a:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
+.solo img{display:block;width:100%;height:auto;transition:transform .25s}
+.solo a:hover img{transform:translateY(-3px)}
+.pv .links{padding-top:0}
+.pv button.btn{font:inherit;font-weight:700;cursor:pointer}
+.pvnote{margin:0;font-size:14px;color:var(--mute)}
 .wgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 48px;align-items:start}
 @media(max-width:860px){.wgrid{grid-template-columns:minmax(0,1fr)}}
-.writev h1,.postv h1{font-size:clamp(34px,5.5vw,56px);max-width:18em}
 .postv .pbody{max-width:40em}
 .postv .pbody p{font-size:18px;line-height:1.65;margin:0 0 18px}
 .postv .by{font-size:15px;color:var(--mute);margin-top:12px}
 .postv .by a{color:var(--ink);font-weight:700}
 .pend{margin-top:30px;padding-top:20px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:10px}
 </style>
+<section id="case" class="case" hidden></section>
 <section id="write" class="case writev" hidden>
   <div class="band chead"><div class="in">
     <a class="back" href="#blog">&larr; Blog</a>
@@ -382,7 +411,7 @@ nav ul a:hover,nav ul a:focus-visible{background:var(--pink);outline:none}
     </form>
     <aside class="box">
       <h3>What makes a good piece</h3>
-      <ul class="gl">
+      <ul>
         <li>One clear idea, said plainly</li>
         <li>Your own experience or analysis</li>
         <li>A source for every number</li>
@@ -394,18 +423,18 @@ nav ul a:hover,nav ul a:focus-visible{background:var(--pink);outline:none}
 <section id="postview" class="case postv" hidden></section>
 
 <style>
-footer{background:var(--ink);color:var(--bg)}
-footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
-footer h2{font-size:clamp(30px,5vw,52px);max-width:14em}
-footer p{margin:10px 0 0;opacity:.75}
+footer{background:var(--navy);color:#e6f0ff}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+footer h2{font-size:clamp(24px,3vw,34px);max-width:18em}
+footer p{margin:6px 0 0;color:#9db7dd}
 footer .cl{display:flex;flex-wrap:wrap;gap:10px}
-footer .cl a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--bg);text-decoration:none;font-weight:700}
-footer .cl a:first-child{background:var(--em);border-color:var(--em);color:#04140d}
-footer .cl a:focus-visible{outline:3px solid var(--em);outline-offset:2px}
-footer .cform{width:100%;max-width:760px;margin-top:28px}
-footer .nf input,footer .nf textarea{border-color:var(--bg)}
-footer .fmsg{color:var(--bg)}
-footer small{display:block;margin-top:36px;font-size:13px;opacity:.65;max-width:60em}
+footer .cl a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #e6f0ff;text-decoration:none;font-weight:700}
+footer .cl a:first-child{background:#e6f0ff;color:#0a2342}
+footer .cl a:focus-visible{outline:3px solid #7fb2ff;outline-offset:2px}
+footer .cform{width:100%;max-width:760px;margin-top:20px}
+footer .nf input,footer .nf textarea{background:#0f2a50;color:#e6f0ff;border-color:#2b4c7e}
+footer .btn{background:#e6f0ff;color:#0a2342;border-color:#e6f0ff}
+footer small{display:block;margin-top:22px;font-size:13px;color:#8fb0de;max-width:60em}
 </style>
 <footer class="band" id="contact">
   <div class="in">
@@ -429,15 +458,14 @@ footer small{display:block;margin-top:36px;font-size:13px;opacity:.65;max-width:
 </footer>
 
 <style>
-body.editing [data-o]{outline:1.5px dashed var(--em);outline-offset:3px;border-radius:3px;cursor:text}
-body.editing [data-o]:focus{outline:2.5px solid var(--em);background:color-mix(in srgb,var(--em) 10%,transparent)}
+body.editing [data-o]{outline:1.5px dashed var(--sky);outline-offset:3px;border-radius:3px;cursor:text}
+body.editing [data-o]:focus{outline:2.5px solid var(--sky);background:color-mix(in srgb,var(--sky) 10%,transparent)}
 body.editing [data-o].ch{outline-color:#d6127e}
-#ebar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;width:min(760px,calc(100% - 24px));background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;display:none;flex-wrap:wrap;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+#ebar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;width:min(760px,calc(100% - 24px));background:#0a2342;color:#e6f0ff;border-radius:14px;padding:12px 14px;display:none;flex-wrap:wrap;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 body.editing #ebar{display:flex}
 #ebar span{flex:1 1 220px;font-size:14px}
-#ebar button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--bg);background:transparent;color:var(--bg);cursor:pointer}
-#ebar button.p{background:var(--em);border-color:var(--em);color:#04140d}
-#ebar button:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+#ebar button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #e6f0ff;background:transparent;color:#e6f0ff;cursor:pointer}
+#ebar button.p{background:#7fb2ff;border-color:#7fb2ff;color:#0a2342}
 #eout{display:none;width:100%}
 #eout.on{display:block}
 #eout textarea{width:100%;height:140px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;border-radius:8px;padding:8px;border:0}
@@ -516,19 +544,19 @@ const JOURNEY = [
 ];
 /* Dated entries for the build log; newest first is automatic */
 const LOG = [
-  {date:"2026-12", text:"<b>Blog and mailing list opened.</b> Guest writers welcome."},
-  {date:"2026-12", text:"<b>Pathfinder launched.</b> Build map, write-ups for every build and this log."},
-  {date:"2026-11", text:"<b>Robotics & Automation initiation published.</b> 16 North American companies rated."},
-  {date:"2026-10", text:"<b>Campus Rides speed and reliability pass.</b> Code splitting, cancelled stale lookups, fixed search button."},
-  {date:"2026-09", text:"<b>Campus Rides live.</b>"},
-  {date:"2025-10", text:"<b>Started Campus Rides</b> on Base44; later rebuilt it from scratch with AI support."}
+  {date:"2026-12", title:"Blog and alerts open", note:"Guest writers welcome.", line:"site"},
+  {date:"2026-12", title:"Pathfinder launched", note:"Build map, write-ups for every build and this board.", line:"site"},
+  {date:"2026-11", title:"Robotics & Automation initiation", note:"16 North American companies rated.", line:"finance"},
+  {date:"2026-10", title:"Campus Rides speed and reliability pass", note:"Code splitting, cancelled stale lookups, fixed search button.", line:"ai"},
+  {date:"2026-09", title:"Campus Rides live", note:"", line:"ai"},
+  {date:"2025-10", title:"Started Campus Rides on Base44", note:"Later rebuilt it from scratch with AI support.", line:"ai"}
 ];
 
 /* ---------- Edit mode state (open the page with #edit) ---------- */
 const EKEY = "site-text-edits-v1";
 let edits = {};
 try { edits = JSON.parse(localStorage.getItem(EKEY) || "{}") || {}; } catch (e) { edits = {}; }
-const EDIT_SEL = ".bintro,.bside h3,.bside p:not(.fmsg),.writev h1,.writev .clede,.postv h1,.postv .pbody p,.hero h1,.lead p,.mapband .hint,main h2,.card h3,.card p,.card li,.rules li span,.log li span,.path li b,.path li span,.path figcaption,.about p,.focus b,.focus span,.case h1,.case .clede,.case .sec h2,.case .sec p,.case .sec li,.case .stats span,footer h2,footer p,footer small";
+const EDIT_SEL = ".ov h1,.ov .lead,.mapcard .hint,.bhead p,.stops li span,.ahero p,.bside h3,.bside p:not(.fmsg),.writev h1,.writev .clede,.postv h1,.postv .pbody p,main h2,.card h3,.card p,.card li,.stops figcaption,.about p,.focus b,.focus span,.case h1,.case .clede,.case .sec h2,.case .sec p,.case .sec li,.case .stats span,footer h2,footer p,footer small";
 const saveEdits = () => { try { localStorage.setItem(EKEY, JSON.stringify(edits)); } catch (e) {} };
 function applyEdits(){
   const on = document.body.classList.contains("editing");
@@ -565,8 +593,8 @@ upEl.innerHTML = nxt
 upEl.hidden = !nxt;
 
 const routeArt = t => {
-  const a = t === "ai" ? "var(--ai)" : "var(--em)", c = t === "ai" ? "var(--em)" : "var(--ai)";
-  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="var(--pink)"/>
+  const a = t === "ai" ? "var(--ai)" : "var(--sky)", c = t === "ai" ? "var(--sky)" : "var(--ai)";
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="var(--light)"/>
   <g fill="none" stroke-linecap="round" stroke-width="10"><path d="M-10 230 C90 230 110 150 200 150 S320 70 410 70" stroke="${a}"/><path d="M-10 90 C80 90 120 200 210 210 S330 240 410 250" stroke="${c}" stroke-dasharray="2 18"/></g>
   <g stroke="var(--ink)" stroke-width="5" fill="var(--bg)"><circle cx="60" cy="228" r="11"/><circle cx="345" cy="78" r="11"/></g></svg>`;
 };
@@ -579,6 +607,7 @@ function renderCards(f){
     const on = (b.builds_on || []).map(id => `<a href="#${id}">${esc(byId[id].short)}</a>`).join(", ");
     return `<article class="card ${b.status}">
       <a class="thumb" href="#${b.id}" aria-label="${esc(b.title)} write-up">${b.shot ? `<img src="${esc(b.shot)}" alt="" width="1760" height="1220" loading="lazy">` : `<span class="tart">${routeArt(b.track)}<span class="cover"><b>${esc(b.title.split(":")[0])}</b></span></span>`}</a>
+      <div class="stub">
       <div class="top"><span class="pill ${b.status}">${statusName[b.status]}</span><span>${fmt(b.date)}</span></div>
       <h3>${esc(b.title)}</h3>
       <div class="tr ${b.track === "ai" ? "ai" : ""}">${trackName[b.track]}</div>
@@ -586,11 +615,16 @@ function renderCards(f){
       <ul>${(b.points || []).map(p => `<li>${esc(p)}</li>`).join("")}</ul>
       ${on ? `<div class="on">Builds on ${on}</div>` : ""}
       <div class="links"><a class="btn ${b.status === "live" ? "alt" : ""}" href="#${b.id}">${b.status === "live" ? "Read the write-up" : "See the plan"}</a>${linkBtns(b.links || {})}</div>
+      </div>
     </article>`;
   }).join("");
   applyEdits();
 }
 renderCards("all");
+for (const btn of document.querySelectorAll("[data-scroll]")) btn.addEventListener("click", () => {
+  const c = cardsEl.querySelector(".card"); if (!c) return;
+  cardsEl.scrollBy({left: (c.offsetWidth + 18) * (+btn.dataset.scroll), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+});
 document.getElementById("chips").addEventListener("click", e => {
   const btn = e.target.closest("button"); if (!btn) return;
   for (const x of document.querySelectorAll("#chips button")) x.setAttribute("aria-pressed", x === btn);
@@ -598,8 +632,15 @@ document.getElementById("chips").addEventListener("click", e => {
 });
 
 /* ---------- Log ---------- */
-document.getElementById("logl").innerHTML = LOG.slice().sort((a,b) => b.date.localeCompare(a.date))
-  .map(l => `<li><time>${fmt(l.date)}</time><span>${l.text}</span></li>`).join("");
+const LINE = {ai:"AI products", finance:"Finance", site:"Pathfinder"};
+const logSorted = LOG.slice().sort((a,b) => b.date.localeCompare(a.date));
+const boardRows = list => list.map((l,i) => `<div class="row" style="--i:${i}"><time>${fmt(l.date)}</time><span class="dest"><b>${esc(l.title)}</b>${l.note ? `<small>${esc(l.note)}</small>` : ""}</span><span class="ln ${esc(l.line)}"><i></i>${LINE[l.line] || ""}</span><span class="st">${esc(l.status || "Arrived")}</span></div>`).join("");
+document.getElementById("board-mini").innerHTML = boardRows(logSorted.slice(0, 4));
+document.getElementById("board-full").innerHTML = boardRows(logSorted);
+function animateBoard(){
+  const el = document.getElementById("board-full");
+  el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip");
+}
 
 /* ---------- Contact ---------- */
 const cl = [];
@@ -617,7 +658,7 @@ document.getElementById("contactform").hidden = !SETTINGS.contactForm;
 document.getElementById("contactl").innerHTML = cl.join("");
 
 /* ---------- Journey ---------- */
-document.getElementById("journey").innerHTML = JOURNEY.map(j => `<li><b>${esc(j.when)}</b><span>${esc(j.text)}</span>${j.photo
+document.getElementById("journey").innerHTML = JOURNEY.map(j => `<li><i class="dot"></i><b>${esc(j.when)}</b><span>${esc(j.text)}</span>${j.photo
   ? `<figure><img src="${esc(j.photo)}" alt="${esc(j.caption || j.when)}" loading="lazy">${j.caption ? `<figcaption>${esc(j.caption)}</figcaption>` : ""}</figure>` : ""}</li>`).join("");
 
 /* ---------- Blog ---------- */
@@ -734,6 +775,16 @@ caseEl.addEventListener("click", e => {
   note.hidden = false;
 });
 const writeEl = document.getElementById("write");
+const PANELS = ["overview", "builds", "log", "blog", "about"];
+let currentPanel = "";
+function showPanel(name){
+  for (const id of PANELS) document.getElementById(id).hidden = id !== name;
+  for (const a of document.querySelectorAll(".tabs a")) {
+    if (a.dataset.tab === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  }
+  if (name === "log" && currentPanel !== "log") animateBoard();
+  currentPanel = name;
+}
 function showOnly(el){ for (const v of [homeEl, caseEl, writeEl, postEl]) v.hidden = v !== el; }
 function route(){
   const h = decodeURIComponent(location.hash.slice(1));
@@ -751,11 +802,11 @@ function route(){
     document.title = "Write for " + BRAND;
     window.scrollTo(0, 0);
   } else {
-    const wasCase = homeEl.hidden;
     showOnly(homeEl);
-    document.title = BRAND + " by " + OWNER;
-    const t = h && h !== "edit" ? document.getElementById(h) : null;
-    if (t) t.scrollIntoView(); else if (wasCase) window.scrollTo(0, 0);
+    const name = PANELS.includes(h) ? h : (h === "contact" || h === "edit" ? (currentPanel || "overview") : "overview");
+    showPanel(name);
+    document.title = (name === "overview" ? BRAND + " by " + OWNER : document.querySelector(`.tabs a[data-tab="${name}"]`).textContent + " | " + BRAND);
+    if (h === "contact") document.getElementById("contact").scrollIntoView(); else window.scrollTo(0, 0);
   }
   applyEdits();
 }
@@ -768,7 +819,7 @@ const drawMap = () => {
   const n = BUILDS.length, mx = 90, end = W - 40;
   const step = Math.min(240, (end - mx - 120) / Math.max(1, n - 1));
   const yOf = {finance: H*0.32, both: H*0.5, ai: H*0.7};
-  const col = t => t === "ai" ? "var(--ai)" : "var(--em)";
+  const col = t => t === "ai" ? "var(--ai)" : "var(--sky)";
   const pos = {};
   BUILDS.forEach((b,i) => pos[b.id] = {x: mx + i*step, y: yOf[b.track]});
   let s = "";

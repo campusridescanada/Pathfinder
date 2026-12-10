@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pathfinder by Desmond Anuku</title>
-<meta name="claude:search" content="A personal portfolio website for building AI tools and finance research in public, laid out like a journey app. Tabs switch between an overview with a route map of builds, boarding-pass cards for each build, a milestones timeline that links to each project, a blog with email alerts, and an About page with the owner's journey as train stops. Dark blue and light blue, like a transit or flight app.">
+<meta name="claude:search" content="A personal portfolio website for building AI tools and finance research in public, laid out like a journey app. Tabs switch between a home page with the latest builds and milestones, boarding-pass cards for each build, a milestones timeline that links to each project, a blog with email alerts, and an About page with the owner's journey as train stops. Dark blue and light blue, like a transit or flight app.">
 <meta name="description" content="Pathfinder: Desmond Anuku builds AI tools for finance and publishes equity research. A new release every two weeks.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230a2342%22/%3E%3Cpath d=%22M5 26C9.5 25.6 14.6 22.4 18 17.33A5 5 0 1 0 16.37 17.92C20.6 17.2 24.6 11.2 27 6%22 fill=%22none%22 stroke=%22%237fb2ff%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2215.5%22 cy=%2213%22 r=%221.9%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%225%22 cy=%2226%22 r=%221.8%22 fill=%22%230a2342%22 stroke=%22%23ffffff%22 stroke-width=%221.3%22/%3E%3Ccircle cx=%2227%22 cy=%226%22 r=%222%22 fill=%22%23ffffff%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -155,11 +155,6 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
       <p class="lead">As a professional in the finance world and an AI enthusiast, it is clear to me that Artificial Intelligence has not just come to eliminate roles, but to extend an olive branch of innovation. Here I discover, create tools for financial modelling, process automation and AI integration, and share with my network what I am learning and building.</p>
       <div class="minis" id="minis" aria-label="Builds"></div>
       <div class="next" id="upnext"></div>
-      <div class="mapcard">
-        <div class="key"><span><i></i>Finance line</span><span><i class="ai"></i>AI products line</span></div>
-        <div class="scroll"><div class="map"><svg id="mapsvg" role="img" aria-label="Route map of builds"></svg></div></div>
-        <p class="hint">Select a station to open its write-up.</p>
-      </div>
     </div>
     <div class="board">
       <header><h2>Milestones</h2><span>Latest, newest first</span></header>
@@ -600,7 +595,7 @@ const JOURNEY = [
 /* Dated entries for the build log; newest first is automatic */
 const LOG = [
   {date:"2026-12", title:"Blog and alerts open", note:"Guest writers welcome.", line:"site", project:"Pathfinder", status:"Opened", link:"#blog"},
-  {date:"2026-12", title:"Pathfinder launched", note:"Build map, write-ups for every build and this timeline.", line:"site", project:"Pathfinder", status:"Launched", link:"#overview"},
+  {date:"2026-12", title:"Pathfinder launched", note:"Write-ups for every build and this timeline.", line:"site", project:"Pathfinder", status:"Launched", link:"#overview"},
   {date:"2026-11", title:"Robotics & Automation initiation", note:"16 North American companies rated.", line:"finance", project:"Robotics initiation", status:"Published", link:"#robotics"},
   {date:"2026-09", title:"Campus Rides live", note:"", line:"ai", project:"Campus Rides", status:"Launched", link:"#campus-rides"},
   {date:"2025-10", title:"Started Campus Rides on Base44", note:"Later rebuilt it from scratch with AI support.", line:"ai", project:"Campus Rides", status:"Started", link:"#campus-rides"}
@@ -892,6 +887,7 @@ function route(){
 /* ---------- Route map ---------- */
 const svg = document.getElementById("mapsvg");
 const drawMap = () => {
+  if (!svg) return;
   const W = svg.clientWidth, H = svg.clientHeight;
   if (!W || !H) return;
   const n = BUILDS.length, mx = 90, end = W - 40;
@@ -927,7 +923,7 @@ const drawMap = () => {
   svg.innerHTML = s;
 };
 const mapObs = new ResizeObserver(drawMap);
-mapObs.observe(svg);
+if (svg) mapObs.observe(svg);
 
 /* ---------- Edit mode wiring ---------- */
 const strip = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.trim(); };

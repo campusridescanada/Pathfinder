@@ -64,13 +64,12 @@ a{color:inherit}
 @media(max-width:720px){.appbar .ct{display:none}.tabs{order:3;width:100%;justify-content:space-between}.tabs a{padding:0 10px;font-size:14px}}
 </style>
 <header class="appbar"><div class="in">
-  <a class="brand" href="#overview" aria-label="Pathfinder overview"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a2342"/><path d="M7.69 22.00A9.6 9.6 0 0 1 10.09 9.64 M21.91 9.64A9.6 9.6 0 0 1 24.31 22.00 M19.28 26.22A9.6 9.6 0 0 1 12.72 26.22" fill="none" stroke="#7fb2ff" stroke-width="1.9" stroke-linecap="round"/><path d="M16 7.2L22.6 25.2L16 21.4L9.4 25.2Z M16 7.2V21.4" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="16" cy="3.9" r="1.25" fill="#7fb2ff"/></svg><span><b id="brandName">Pathfinder</b><small>Desmond Anuku</small></span></a>
+  <a class="brand" href="#overview" aria-label="Desmond Anuku, home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a2342"/><path d="M7.69 22.00A9.6 9.6 0 0 1 10.09 9.64 M21.91 9.64A9.6 9.6 0 0 1 24.31 22.00 M19.28 26.22A9.6 9.6 0 0 1 12.72 26.22" fill="none" stroke="#7fb2ff" stroke-width="1.9" stroke-linecap="round"/><path d="M16 7.2L22.6 25.2L16 21.4L9.4 25.2Z M16 7.2V21.4" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="16" cy="3.9" r="1.25" fill="#7fb2ff"/></svg><span><b>Desmond Anuku</b><small id="brandName">Pathfinder</small></span></a>
   <nav class="tabs" aria-label="Sections">
     <a href="#overview" data-tab="overview">Home</a>
-    <a href="#builds" data-tab="builds">Builds</a>
+    <a href="#builds" data-tab="builds">Work</a>
     <a href="#about" data-tab="about">About</a>
-    <a href="#log" data-tab="log">Milestones</a>
-    <a href="#blog" data-tab="blog">Blog</a>
+    <a href="#blog" data-tab="blog">Insights</a>
   </nav>
   <a class="btn ct" href="#contact">Contact</a>
 </div></header>
@@ -79,6 +78,26 @@ a{color:inherit}
 <style>
 .ov{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
 .ovr{display:grid;gap:14px}
+.glance{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.glance h2{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin-bottom:12px}
+.glance dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0}
+.glance dt{font-weight:800;font-size:15px;margin-bottom:4px}
+.glance dd{margin:0;font-size:15px;line-height:1.45;color:var(--mute)}
+@media(max-width:900px){.glance dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.glance dl{grid-template-columns:minmax(0,1fr)}}
+.story{font-size:26px;margin:0 0 18px}
+.eyebrow{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sky)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.ctas .btn.alt{border:1.5px solid var(--ink)}
+.bring{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 0}
+.bring div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.bring b{display:block;font-size:16px;margin-bottom:4px}
+.bring span{display:block;font-size:14px;line-height:1.45;color:var(--mute)}
+@media(max-width:700px){.bring{grid-template-columns:minmax(0,1fr)}}
+.ovh{font-size:22px;margin:30px 0 12px}
+.princ{margin:0;padding:20px 22px;border-radius:20px;background:var(--navy);color:#e6f0ff}
+.princ p{margin:0;font-size:19px;font-weight:700;line-height:1.35}
+.princ footer{margin-top:10px;font-size:13px;color:#8fb0de}
 .mecard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
 .mecard:hover{border-color:var(--sky);transform:translateY(-2px)}
 .mecard:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
@@ -174,10 +193,18 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
   <div class="in ov">
     <div class="ovl">
       <div class="hrow">
-        <h1>Discovering AI as a pathfinder that keeps the human in the loop.</h1>
+        <div><p class="eyebrow">Finance &amp; Technology</p>
+        <h1>A finance professional building the tools behind the analysis.</h1></div>
         <a class="me" href="#about" aria-label="About me"><img src="me.webp" alt="" width="64" height="64"><span>About me <b aria-hidden="true">&rarr;</b></span></a>
       </div>
-      <p class="lead">As a professional in the finance world and an AI enthusiast, it is clear to me that Artificial Intelligence has not just come to eliminate roles, but to extend an olive branch of innovation. Here I discover, create tools for financial modelling, process automation and AI integration, and share with my network what I am learning and building.</p>
+      <p class="lead">I'm Desmond, Financial Product &amp; Innovation Lead at a Canadian export finance Crown corporation. Pathfinder is where I build what I'd want on a deal team: sector research, financial models and workflow automation, with AI doing the heavy lifting and a person making the call.</p>
+      <div class="ctas"><a class="btn" href="#builds">See my work <span aria-hidden="true">&rarr;</span></a><a class="btn alt" id="hero-li" href="https://www.linkedin.com/in/desmond-anuku" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+      <div class="bring" aria-label="What I bring">
+        <div><b>Equity research &amp; valuation</b><span>Sector initiations, ratings, price targets, DCFs and trading comps.</span></div>
+        <div><b>Financial modelling</b><span>Three-year forecasts, scenarios and sensitivities, and the tools that build them.</span></div>
+        <div><b>AI &amp; automation</b><span>Shipping AI into real workflows with the right controls and a human sign-off.</span></div>
+      </div>
+      <h2 class="ovh">Featured work</h2>
       <div class="minis" id="minis" aria-label="Builds"></div>
       <div class="next" id="upnext"></div>
     </div>
@@ -186,12 +213,7 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
         <img src="me.webp" alt="Desmond Anuku" width="132" height="132">
         <div><small>About me</small><b>Desmond Anuku</b><span>Financial Product &amp; Innovation Lead. Researcher, fintech developer and automator, based in Ottawa.</span><em>My story and journey <i aria-hidden="true">&rarr;</i></em></div>
       </a>
-      <details class="board mdrop" id="mdrop">
-        <summary><span class="mlab">Milestones</span><span class="mlast" id="mlast"></span><svg class="chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="bhd"><span>Date</span><span>Milestone</span><span>Project</span><span>Status</span></div>
-        <div id="board-mini"></div>
-        <div class="more"><span>Next milestone in about two weeks</span><a href="#log">All milestones &rarr;</a></div>
-      </details>
+      <blockquote class="princ"><p>"AI is a pathfinder. We must keep the human in the loop, and that is what I aim to do."</p><footer>The principle behind every build</footer></blockquote>
     </aside>
   </div>
 </section>
@@ -231,7 +253,7 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
 </style>
 <section class="band panel" id="builds" hidden>
   <div class="in">
-    <div class="phead"><div><h2>Builds</h2><p>Every build is a route: live, linked and written up.</p></div>
+    <div class="phead"><div><h2>Work</h2><p>Equity research, financial models and the tools I build. Each one is live, linked and written up.</p></div>
       <div class="chips" id="chips" role="group" aria-label="Filter builds">
         <button type="button" data-f="all" aria-pressed="true">All</button>
         <button type="button" data-f="finance" aria-pressed="false">Finance</button>
@@ -242,24 +264,9 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
     </div>
     <div class="cards" id="cards"></div>
   </div>
-</section>
-
-<style>
-.logp{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:start}
-@media(max-width:900px){.logp{grid-template-columns:minmax(0,1fr)}}
-.rules{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.rules h3{font-size:20px;margin-bottom:12px}
-.rules ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.rules li{display:grid;grid-template-columns:2em minmax(0,1fr);font-size:15px;color:var(--mute)}
-.rules li b{font-size:18px;color:var(--sky)}
-.rules li strong{color:var(--ink)}
-.rnote{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
-.rnote a{color:var(--sky);font-weight:700;white-space:nowrap}
-</style>
-<section class="band panel" id="log" hidden>
-  <div class="in logp">
+  <div class="in logp" id="log-anchor" style="margin-top:36px">
     <div class="board">
-      <header><h2>Milestones</h2><span>Everything shipped so far. Select one to open its project.</span></header>
+      <header><h2>Track record</h2><span>Everything shipped so far. Select one to open it.</span></header>
       <div class="bhd"><span>Date</span><span>Milestone</span><span>Project</span><span>Status</span></div>
       <div id="board-full"></div>
       <div class="more"><span>Next milestone in about two weeks</span></div>
@@ -276,6 +283,19 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
     </div>
   </div>
 </section>
+
+<style>
+.logp{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.logp{grid-template-columns:minmax(0,1fr)}}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.rules h3{font-size:20px;margin-bottom:12px}
+.rules ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.rules li{display:grid;grid-template-columns:2em minmax(0,1fr);font-size:15px;color:var(--mute)}
+.rules li b{font-size:18px;color:var(--sky)}
+.rules li strong{color:var(--ink)}
+.rnote{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+.rnote a{color:var(--sky);font-weight:700;white-space:nowrap}
+</style>
 
 <style>
 .bgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
@@ -317,7 +337,7 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
 </style>
 <section class="band panel" id="blog" hidden>
   <div class="in">
-    <div class="phead bhead"><div><h2>Blog</h2><p>Short pieces on finance and AI, from me and from industry leaders.</p></div></div>
+    <div class="phead bhead"><div><h2>Insights</h2><p>Short pieces on finance and AI, from me and from industry leaders.</p></div></div>
     <div class="bgrid">
       <div class="posts" id="posts"></div>
       <aside class="bside">
@@ -526,7 +546,7 @@ footer small{display:block;margin-top:22px;font-size:13px;color:#8fb0de;max-widt
 </style>
 <footer class="band" id="contact">
   <div class="in">
-    <div><h2>Building something in AI or finance? Let's talk.</h2><p>Ottawa, Canada. Open to conversations about investment banking and applied AI.</p></div>
+    <div><h2>Working on a deal, a model or an AI build? Let&#39;s talk.</h2><p>Ottawa, Canada. Open to conversations about investment banking and applied AI.</p></div>
     <div class="cl" id="contactl"></div>
   </div>
   <div class="in" id="contactform" hidden>
@@ -598,6 +618,7 @@ const BUILDS = [
    summary:"With Claude as a support engineer, I built this ride-sharing app for students and groups commuting to the same place: drivers post the trips they are already taking, and riders search nearby and book a seat. Here I learnt the nitty-gritty of working with AI, integrating APIs and all the dirty work needed to build an app.",
    points:["Live and hosted on Netlify","Started on Base44, then rebuilt the hard way with Claude","Tested with OpenAI models and Cohere's North"],
    stack:["React","Supabase","Claude","Netlify","Geoapify","IONOS (domain)","OpenAI (QA)","Cohere North (QA)","Base44 (first version)"],
+   glance:[["What it is","A ride-sharing app for students and groups commuting to the same place."],["My role","Founder and sole builder: product, design, integrations and testing, with Claude as a support engineer."],["The result","A live app with its first users, moved off a no-code tool into code I own."],["Why it matters","It taught me to ship with AI end to end: APIs, backend, hosting and QA."]],
    links:{live:"https://campus-rides-97o3.netlify.app/"}, embed:true, shot:"campus-rides.webp",
    sections:[
     {h:"Why I built it", p:"My first goal was to build something of my own. AI has made innovation far more accessible than it has ever been, and I wanted to use that. I was exhausted with the transit system, and I knew so many people leaving from and heading to the same areas as me. It was the perfect problem to solve."},
@@ -614,6 +635,7 @@ const BUILDS = [
    points:["10 US and 6 Canadian companies, each with a three-year model and a DCF","Change the assumptions and watch each price target move","Value chain, global market map, comparables, deals and risks"],
    stack:["Claude","150+ sources","Three-year forecasts","DCF","EV/EBITDA comps","Scenario and sensitivity analysis","Interactive HTML"],
    stats:[["16","companies rated: 10 US and 6 Canadian"],["150+","sources skimmed or read in depth"],["50/50","DCF and peer-multiple blend behind each price target"]],
+   glance:[["What it is","An interactive, sell-side style initiation on 16 North American robotics and automation companies."],["My role","Sole analyst and builder: research, models, valuation, ratings and the interactive report."],["The result","A Buy, Hold or Sell rating and 12-month price target for all 16, each backed by a three-year model, a DCF and trading comps."],["Why it matters","What is often a 50 to 100 page initiation becomes one interactive report an analyst can update."]],
    links:{live:"https://pathfinder-desmond.netlify.app/robotics/"}, embed:true, shot:"robotics.webp",
    sections:[
     {h:"Why I built it", p:"The real value of AI goes beyond the chatbot. It is in what AI powers out in the real world, and that is why I moved toward robotics. Growing up, I loved robots, so this is a cool place for me to share what I know. Building it gave me real experience in sector research, and it has woken an interest in understanding industries in much more depth."},
@@ -634,7 +656,7 @@ const JOURNEY = [
 ];
 /* Dated entries for the build log; newest first is automatic */
 const LOG = [
-  {date:"2026-12", title:"Blog and alerts open", note:"Guest writers welcome.", line:"site", project:"Pathfinder", status:"Opened", link:"#blog"},
+  {date:"2026-12", title:"Insights and alerts open", note:"Guest writers welcome.", line:"site", project:"Pathfinder", status:"Opened", link:"#blog"},
   {date:"2026-12", title:"Pathfinder launched", note:"Write-ups for every build and this timeline.", line:"site", project:"Pathfinder", status:"Launched", link:"#overview"},
   {date:"2026-11", title:"Robotics & Automation initiation", note:"16 North American companies rated.", line:"finance", project:"Robotics initiation", status:"Published", link:"#robotics"},
   {date:"2026-09", title:"Campus Rides live", note:"", line:"ai", project:"Campus Rides", status:"Launched", link:"#campus-rides"},
@@ -671,7 +693,7 @@ const linkBtns = L => [
   L.writeup ? `<a class="btn alt" href="${esc(L.writeup)}" target="_blank" rel="noopener">Post ${arrow}</a>` : ""
 ].join("");
 
-document.getElementById("brandName").textContent = BRAND;
+document.getElementById("brandName").textContent = BRAND + " · Finance and AI";
 const live = BUILDS.filter(b => b.status === "live").length;
 document.getElementById("minis").innerHTML = BUILDS.filter(b => b.status === "live").slice().reverse().map(b => `<a class="mini" href="#${b.id}">
   <span class="mt">${b.shot ? `<img src="${esc(b.shot)}" alt="" width="1760" height="1220">` : ""}</span>
@@ -725,9 +747,6 @@ document.getElementById("chips").addEventListener("click", e => {
 const LINE = {ai:"AI products", finance:"Finance", site:"Pathfinder"};
 const logSorted = LOG.slice().sort((a,b) => b.date.localeCompare(a.date));
 const boardRows = list => list.map((l,i) => `<a class="row" style="--i:${i}" href="${esc(l.link || "#overview")}"><time>${fmt(l.date)}</time><span class="dest"><b>${esc(l.title)}</b>${l.note ? `<small>${esc(l.note)}</small>` : ""}</span><span class="ln ${esc(l.line)}"><i></i>${esc(l.project || LINE[l.line] || "")}</span><span class="st">${esc(l.status || "Done")}</span></a>`).join("");
-document.getElementById("board-mini").innerHTML = boardRows(logSorted.slice(0, 4));
-document.getElementById("mlast").textContent = logSorted.length ? "Latest: " + logSorted[0].title : "";
-document.getElementById("mdrop").addEventListener("toggle", e => { if (e.target.open) track("milestones_open"); });
 document.getElementById("board-full").innerHTML = boardRows(logSorted);
 function animateBoard(){
   const el = document.getElementById("board-full");
@@ -840,18 +859,19 @@ function renderCase(b){
   const after = kids(b.id).map(k => k.id);
   caseEl.innerHTML = `
   <div class="band chead"><div class="in">
-    <a class="back" href="#builds">&larr; All builds</a>
+    <a class="back" href="#builds">&larr; All work</a>
     <div class="cgrid"><div>
     <div class="meta"><span class="pill ${b.status}">${statusName[b.status]}</span><span class="tr ${b.track === "ai" ? "ai" : ""}">${trackName[b.track]}</span>${b.date ? `<span>${fmt(b.date)}</span>` : ""}</div>
     <h1>${esc(b.title)}</h1>
     <p class="clede">${esc(b.summary)}</p>
     ${(b.links || {}).live ? "" : `<div class="links"><span class="on">Live link goes up on release.</span></div>`}
     </div>${previewHTML(b)}</div>
+    ${b.glance ? `<div class="glance"><h2>At a glance</h2><dl>${b.glance.map(g => `<div><dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join("")}</dl></div>` : ""}
     ${b.stats ? `<div class="stats">${b.stats.map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div>` : ""}
   </div></div>
   <div class="band"><div class="in">
     <div class="cbody">
-      <div>${(b.sections || []).map(secHTML).join("")}</div>
+      <div>${b.glance ? `<h2 class="story">The full story</h2>` : ""}${(b.sections || []).map(secHTML).join("")}</div>
       <aside class="side">
         ${b.stack ? `<div class="box"><h3>${b.status === "live" ? "Built with" : "Planned stack"}</h3><div class="tags">${b.stack.map(t => `<span>${esc(t)}</span>`).join("")}</div></div>` : ""}
         ${(b.builds_on || []).length ? `<div class="box"><h3>Builds on</h3>${relList(b.builds_on)}</div>` : ""}
@@ -882,14 +902,14 @@ caseEl.addEventListener("click", e => {
   note.hidden = false;
 });
 const writeEl = document.getElementById("write");
-const PANELS = ["overview", "builds", "log", "blog", "about"];
+const PANELS = ["overview", "builds", "blog", "about"];
 let currentPanel = "";
 function showPanel(name){
   for (const id of PANELS) document.getElementById(id).hidden = id !== name;
   for (const a of document.querySelectorAll(".tabs a")) {
     if (a.dataset.tab === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
-  if (name === "log" && currentPanel !== "log") animateBoard();
+  if (name === "builds" && currentPanel !== "builds") animateBoard();
   if (name !== currentPanel) track("tab_" + name);
   currentPanel = name;
 }
@@ -920,10 +940,10 @@ function route(){
     window.scrollTo(0, 0);
   } else {
     showOnly(homeEl);
-    const name = PANELS.includes(h) ? h : (h === "contact" || h === "edit" ? (currentPanel || "overview") : "overview");
+    const name = PANELS.includes(h) ? h : h === "log" ? "builds" : (h === "contact" || h === "edit" ? (currentPanel || "overview") : "overview");
     showPanel(name);
-    document.title = (name === "overview" ? BRAND + " by " + OWNER : document.querySelector(`.tabs a[data-tab="${name}"]`).textContent + " | " + BRAND);
-    if (h === "contact") document.getElementById("contact").scrollIntoView(); else window.scrollTo(0, 0);
+    document.title = (name === "overview" ? OWNER + " | " + BRAND : document.querySelector(`.tabs a[data-tab="${name}"]`).textContent + " | " + OWNER);
+    if (h === "contact") document.getElementById("contact").scrollIntoView(); else if (h === "log") document.getElementById("log-anchor").scrollIntoView(); else window.scrollTo(0, 0);
   }
   applyEdits();
 }

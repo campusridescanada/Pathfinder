@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pathfinder by Desmond Anuku</title>
-<meta name="claude:search" content="A personal portfolio website for building AI tools and finance research in public, laid out like a journey app. Tabs switch between an overview with a route map of builds, boarding-pass cards for each build, a departures board of releases, a blog with email alerts, and an About page with the owner's journey as train stops. Dark blue and light blue, like a transit or flight app.">
+<meta name="claude:search" content="A personal portfolio website for building AI tools and finance research in public, laid out like a journey app. Tabs switch between an overview with a route map of builds, boarding-pass cards for each build, a milestones timeline that links to each project, a blog with email alerts, and an About page with the owner's journey as train stops. Dark blue and light blue, like a transit or flight app.">
 <meta name="description" content="Pathfinder: Desmond Anuku builds AI tools for finance and publishes equity research. A new release every two weeks.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a2342'/%3E%3Cpath d='M7 24c6 0 5-8 10-8s4-8 8-8' fill='none' stroke='%237fb2ff' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='8' r='3.5' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE  occasion: a personal site for recruiters at banks and AI labs; calm, precise, a little playful
-   IDEA   a journey app: builds are routes, releases are departures, the owner's life is a line of stops
-   PICTURE the route map beside a live-style departures board
+   IDEA   a journey app: builds are routes, releases are milestones, the owner's life is a line of stops
+   PICTURE the route map beside a milestones board
    COLOUR light blue ground, deep navy ink and board, one bright sky blue for the finance line and actions
-   TYPE   Schibsted Grotesk for everything; IBM Plex Mono only on the departures board
+   TYPE   Schibsted Grotesk for everything; IBM Plex Mono only on the milestones board
    LAYOUT app bar with tabs; each tab is one screen-sized panel instead of one long scroll */
 :root{color-scheme:light dark;--bg:light-dark(#f2f7fe,#061428);--card:light-dark(#ffffff,#0b1f3d);--ink:light-dark(#0a1f3c,#e6f0ff);--mute:light-dark(#4b5f7c,#9db2d3);--line:light-dark(#d5e2f4,#1b3459);--light:light-dark(#dceaff,#102a50);--sky:light-dark(#2f6fde,#7fb2ff);--ai:light-dark(#0a2342,#cfe2ff);--navy:light-dark(#0a2342,#030d1f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -68,7 +68,7 @@ a{color:inherit}
   <nav class="tabs" aria-label="Sections">
     <a href="#overview" data-tab="overview">Home</a>
     <a href="#builds" data-tab="builds">Builds</a>
-    <a href="#log" data-tab="log">Departures</a>
+    <a href="#log" data-tab="log">Milestones</a>
     <a href="#blog" data-tab="blog">Blog</a>
     <a href="#about" data-tab="about">About</a>
   </nav>
@@ -77,7 +77,7 @@ a{color:inherit}
 
 <main id="home">
 <style>
-.ov{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.ov{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
 @media(max-width:980px){.ov{grid-template-columns:minmax(0,1fr)}}
 .ovl{display:grid;gap:18px;align-content:start}
 .ov h1{font-size:clamp(36px,4.4vw,56px);line-height:1.04}
@@ -125,13 +125,16 @@ a{color:inherit}
 .board header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-family:"Schibsted Grotesk",system-ui,sans-serif}
 .board header h2{font-size:24px;color:#fff}
 .board header span{font-size:13px;color:#8fb0de}
-.bhd,.row{display:grid;grid-template-columns:6.2em minmax(0,1fr) 8.4em 5.6em;gap:12px;align-items:center}
+.bhd,.row{display:grid;grid-template-columns:6.2em minmax(0,1fr) 9.5em 6em;gap:12px;align-items:center}
 .bhd{font-size:12px;color:#7f9cc6;text-transform:uppercase;letter-spacing:.06em;padding:0 10px 6px;border-bottom:1px solid #1e3a66}
-.row{padding:12px 10px;border-bottom:1px solid #16315a;font-size:14px}
+.row{padding:12px 10px;border-bottom:1px solid #16315a;font-size:14px;text-decoration:none;color:inherit;border-radius:8px}
+a.row:hover{background:#13305a}
+a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
 .row time{color:#fff;font-weight:600;white-space:nowrap}
 .row .dest b{display:block;color:#fff;font-weight:600}
 .row .dest small{display:block;color:#8fb0de;font-size:12.5px;margin-top:2px;font-family:"Schibsted Grotesk",system-ui,sans-serif}
-.ln{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px}
+.ln{display:inline-flex;align-items:center;gap:7px;font-size:13px;line-height:1.3}
+.ln i{flex:none}
 .ln i{width:10px;height:10px;border-radius:50%;background:#7fb2ff}
 .ln.ai i{background:#fff}
 .ln.site i{background:#3b6fc2}
@@ -159,10 +162,10 @@ a{color:inherit}
       </div>
     </div>
     <div class="board">
-      <header><h2>Departures</h2><span>Latest releases</span></header>
-      <div class="bhd"><span>Date</span><span>Destination</span><span>Line</span><span></span></div>
+      <header><h2>Milestones</h2><span>Latest, newest first</span></header>
+      <div class="bhd"><span>Date</span><span>Milestone</span><span>Project</span><span>Status</span></div>
       <div id="board-mini"></div>
-      <div class="more"><span>Next departure in about two weeks</span><a href="#log">Full board &rarr;</a></div>
+      <div class="more"><span>Next milestone in about two weeks</span><a href="#log">All milestones &rarr;</a></div>
     </div>
   </div>
 </section>
@@ -230,13 +233,13 @@ a{color:inherit}
 <section class="band panel" id="log" hidden>
   <div class="in logp">
     <div class="board">
-      <header><h2>Departures</h2><span>Every release, newest first</span></header>
-      <div class="bhd"><span>Date</span><span>Destination</span><span>Line</span><span></span></div>
+      <header><h2>Milestones</h2><span>Everything shipped so far. Select one to open its project.</span></header>
+      <div class="bhd"><span>Date</span><span>Milestone</span><span>Project</span><span>Status</span></div>
       <div id="board-full"></div>
-      <div class="more"><span>Next departure in about two weeks</span></div>
+      <div class="more"><span>Next milestone in about two weeks</span></div>
     </div>
     <div class="rules">
-      <h3>How this line runs</h3>
+      <h3>How Pathfinder runs</h3>
       <ol>
         <li><b>1</b><span><strong>A release every two weeks.</strong> I build on or innovate from what I already have here, create more sector and equity research, or publish a short blog written with an industry professional.</span></li>
         <li><b>2</b><span><strong>Everything is live.</strong> A working link, the code where it can be shared, and a write-up.</span></li>
@@ -596,11 +599,11 @@ const JOURNEY = [
 ];
 /* Dated entries for the build log; newest first is automatic */
 const LOG = [
-  {date:"2026-12", title:"Blog and alerts open", note:"Guest writers welcome.", line:"site"},
-  {date:"2026-12", title:"Pathfinder launched", note:"Build map, write-ups for every build and this board.", line:"site"},
-  {date:"2026-11", title:"Robotics & Automation initiation", note:"16 North American companies rated.", line:"finance"},
-  {date:"2026-09", title:"Campus Rides live", note:"", line:"ai"},
-  {date:"2025-10", title:"Started Campus Rides on Base44", note:"Later rebuilt it from scratch with AI support.", line:"ai"}
+  {date:"2026-12", title:"Blog and alerts open", note:"Guest writers welcome.", line:"site", project:"Pathfinder", status:"Opened", link:"#blog"},
+  {date:"2026-12", title:"Pathfinder launched", note:"Build map, write-ups for every build and this timeline.", line:"site", project:"Pathfinder", status:"Launched", link:"#overview"},
+  {date:"2026-11", title:"Robotics & Automation initiation", note:"16 North American companies rated.", line:"finance", project:"Robotics initiation", status:"Published", link:"#robotics"},
+  {date:"2026-09", title:"Campus Rides live", note:"", line:"ai", project:"Campus Rides", status:"Launched", link:"#campus-rides"},
+  {date:"2025-10", title:"Started Campus Rides on Base44", note:"Later rebuilt it from scratch with AI support.", line:"ai", project:"Campus Rides", status:"Started", link:"#campus-rides"}
 ];
 
 /* ---------- Edit mode state (open the page with #edit) ---------- */
@@ -686,7 +689,7 @@ document.getElementById("chips").addEventListener("click", e => {
 /* ---------- Log ---------- */
 const LINE = {ai:"AI products", finance:"Finance", site:"Pathfinder"};
 const logSorted = LOG.slice().sort((a,b) => b.date.localeCompare(a.date));
-const boardRows = list => list.map((l,i) => `<div class="row" style="--i:${i}"><time>${fmt(l.date)}</time><span class="dest"><b>${esc(l.title)}</b>${l.note ? `<small>${esc(l.note)}</small>` : ""}</span><span class="ln ${esc(l.line)}"><i></i>${LINE[l.line] || ""}</span><span class="st">${esc(l.status || "Arrived")}</span></div>`).join("");
+const boardRows = list => list.map((l,i) => `<a class="row" style="--i:${i}" href="${esc(l.link || "#overview")}"><time>${fmt(l.date)}</time><span class="dest"><b>${esc(l.title)}</b>${l.note ? `<small>${esc(l.note)}</small>` : ""}</span><span class="ln ${esc(l.line)}"><i></i>${esc(l.project || LINE[l.line] || "")}</span><span class="st">${esc(l.status || "Done")}</span></a>`).join("");
 document.getElementById("board-mini").innerHTML = boardRows(logSorted.slice(0, 5));
 document.getElementById("board-full").innerHTML = boardRows(logSorted);
 function animateBoard(){

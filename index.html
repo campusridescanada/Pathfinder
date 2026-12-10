@@ -340,6 +340,15 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
 .pc span{display:block;padding:8px 2px 10px;font-size:13px;line-height:1.35;color:#33445f}
 .pc::before{content:"";position:absolute;top:-9px;left:50%;width:56px;height:18px;transform:translateX(-50%) rotate(-3deg);background:color-mix(in srgb,var(--sky) 35%,transparent)}
 .pc{position:relative}
+.pcm{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:5px;cursor:default}
+.pcm:hover,.pcm:focus-within{transform:rotate(0) translateY(-4px)}
+.pct{display:block;padding:0;border:0;background:none;cursor:zoom-in;border-radius:2px;overflow:hidden}
+.pct:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+.pct img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:auto;border-radius:2px;transition:transform .3s}
+.pct:hover img{transform:scale(1.04)}
+.pct:first-child{grid-column:1/-1;aspect-ratio:3/2}
+.pct:not(:first-child){aspect-ratio:4/5}
+.pcm span{grid-column:1/-1;padding:3px 2px 10px}
 #lb{position:fixed;inset:0;z-index:30;background:rgba(3,13,31,.86);display:grid;place-items:center;padding:20px}
 #lb figure{margin:0;max-width:min(560px,92vw);background:#fff;padding:12px 12px 0;border-radius:6px}
 #lb img{display:block;width:100%;max-height:72vh;object-fit:contain}
@@ -590,7 +599,7 @@ const JOURNEY = [
   {when:"Age 10", text:"Made and sold handbags in West Africa.", photo:"", caption:""},
   {when:"Age 16", text:"Invest Ottawa Summer Company award for an online sneaker business.", photo:"journey/age16.webp", caption:"With Jim Watson, then Mayor of Ottawa"},
   {when:"University", text:"Founded a nonprofit teaching students how economic policy affects them. Interned in finance, worked as an epidemiology analyst with the Ottawa Hospital Research Institute (OHRI), and was published as the lead author of a study.", photo:"journey/university.webp", caption:"Meeting Justin Trudeau, then Prime Minister"},
-  {when:"Now", text:"Senior Associate, Financial Product & Innovation Lead at a Canadian export finance Crown corporation. Graduate studies at Carleton University.", photo:"journey/now.webp", caption:"Ottawa, at night"}
+  {when:"Now", text:"Senior Associate, Financial Product & Innovation Lead at a Canadian export finance Crown corporation. Graduate studies at Carleton University.", photos:[{src:"journey/now-ceo.webp", caption:"With our President and CEO", pos:"50% 42%"}, {src:"journey/now.webp", caption:"Ottawa, at night", pos:"50% 30%"}, {src:"journey/now-team.webp", caption:"On the job as Innovation Lead", pos:"50% 30%"}], caption:"Tap a photo"}
 ];
 /* Dated entries for the build log; newest first is automatic */
 const LOG = [
@@ -708,12 +717,14 @@ document.getElementById("contactform").hidden = !SETTINGS.contactForm;
 document.getElementById("contactl").innerHTML = cl.join("");
 
 /* ---------- Journey ---------- */
-document.getElementById("journey").innerHTML = JOURNEY.map(j => `<li><i class="dot"></i><b>${esc(j.when)}</b><span>${esc(j.text)}</span>${j.photo
+document.getElementById("journey").innerHTML = JOURNEY.map(j => `<li><i class="dot"></i><b>${esc(j.when)}</b><span>${esc(j.text)}</span>${j.photos
+  ? `<figure><div class="pc pcm">${j.photos.map(p => `<button type="button" class="pct" data-src="${esc(p.src)}" data-cap="${esc(p.caption)}" aria-label="${esc(p.caption)}"><img src="${esc(p.src)}" alt="${esc(p.caption)}" style="object-position:${esc(p.pos || "50% 50%")}"></button>`).join("")}<span>${esc(j.caption || "")}</span></div></figure>`
+  : j.photo
   ? `<figure><button type="button" class="pc" data-src="${esc(j.photo)}" data-cap="${esc(j.caption || j.when)}"><img src="${esc(j.photo)}" alt="${esc(j.caption || j.when)}" width="720" height="900">${j.caption ? `<span>${esc(j.caption)}</span>` : "<span></span>"}</button></figure>` : ""}</li>`).join("");
 {
   const lb = document.getElementById("lb"), close = () => { lb.hidden = true; };
   document.getElementById("journey").addEventListener("click", e => {
-    const b = e.target.closest(".pc"); if (!b) return;
+    const b = e.target.closest(".pct, button.pc"); if (!b) return;
     document.getElementById("lbimg").src = b.dataset.src;
     document.getElementById("lbimg").alt = b.dataset.cap;
     document.getElementById("lbcap").textContent = b.dataset.cap;

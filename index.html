@@ -68,7 +68,7 @@ a{color:inherit}
 .ov{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:stretch}
 @media(max-width:980px){.ov{grid-template-columns:minmax(0,1fr)}}
 .ovl{display:grid;gap:18px;align-content:start}
-.ov h1{font-size:clamp(40px,5.6vw,68px);line-height:1}
+.ov h1{font-size:clamp(36px,4.4vw,56px);line-height:1.04}
 .ov .lead{margin:0;font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:36em}
 .tally{display:flex;gap:26px;flex-wrap:wrap}
 .tally div{font-size:14px;color:var(--mute)}
@@ -113,8 +113,8 @@ a{color:inherit}
 <section class="band panel" id="overview">
   <div class="in ov">
     <div class="ovl">
-      <h1>AI and finance,<br>built in public.</h1>
-      <p class="lead">A finance professional dabbling in the world of AI. AI has not come to eliminate roles; it serves as a pathfinder that keeps the human in the loop. Here I discover how to integrate AI into the world of finance, one live build at a time.</p>
+      <h1>Discovering AI as a pathfinder that keeps the human in the loop.</h1>
+      <p class="lead">A finance professional dabbling in the world of AI. AI has not come to eliminate roles. Here I discover how to integrate it into the world of finance, and everything you see on this site is something I created.</p>
       <div class="tally" id="tally"></div>
       <div class="next" id="upnext"></div>
       <div class="mapcard">
@@ -634,7 +634,7 @@ document.getElementById("chips").addEventListener("click", e => {
 const LINE = {ai:"AI products", finance:"Finance", site:"Pathfinder"};
 const logSorted = LOG.slice().sort((a,b) => b.date.localeCompare(a.date));
 const boardRows = list => list.map((l,i) => `<div class="row" style="--i:${i}"><time>${fmt(l.date)}</time><span class="dest"><b>${esc(l.title)}</b>${l.note ? `<small>${esc(l.note)}</small>` : ""}</span><span class="ln ${esc(l.line)}"><i></i>${LINE[l.line] || ""}</span><span class="st">${esc(l.status || "Arrived")}</span></div>`).join("");
-document.getElementById("board-mini").innerHTML = boardRows(logSorted.slice(0, 4));
+document.getElementById("board-mini").innerHTML = boardRows(logSorted.slice(0, 5));
 document.getElementById("board-full").innerHTML = boardRows(logSorted);
 function animateBoard(){
   const el = document.getElementById("board-full");

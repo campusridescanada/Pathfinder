@@ -34,6 +34,18 @@ a{color:inherit}
 .btn svg{width:14px;height:14px;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+/* Microsoft Clarity analytics: runs only on the published site, never in previews or local copies */
+(function(){
+  var host = location.hostname;
+  if (location.protocol === "file:" || /claude|localhost|127\.0\.0\.1/i.test(host)) return;
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "zqqipk6k6r");
+})();
+</script>
 </head>
 <body>
 
@@ -70,6 +82,26 @@ a{color:inherit}
 .ovl{display:grid;gap:18px;align-content:start}
 .ov h1{font-size:clamp(36px,4.4vw,56px);line-height:1.04}
 .ov .lead{margin:0;font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:36em}
+.hrow{display:flex;gap:18px;align-items:flex-start;justify-content:space-between}
+.me{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;padding:8px 10px 6px;border-radius:16px;color:var(--ink)}
+.me img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--card);box-shadow:0 0 0 2px var(--sky)}
+.me span{font-size:13px;font-weight:700;white-space:nowrap}
+.me b{color:var(--sky);display:inline-block;transition:transform .2s}
+.me:hover b,.me:focus-visible b{transform:translateX(3px)}
+.me:hover{background:var(--light)}
+.me:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media(max-width:520px){.hrow{flex-direction:column-reverse;gap:12px}.me{flex-direction:row;gap:10px;padding:4px 14px 4px 4px;background:var(--light);border-radius:999px}.me img{width:40px;height:40px}}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.minis{grid-template-columns:minmax(0,1fr)}}
+.mini{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.mini:hover{border-color:var(--sky)}
+.mini:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.mini .mt{background:var(--light);padding:10px 10px 2px}
+.mini .mt img{display:block;width:100%;height:auto}
+.mini .mb{padding:10px 14px 12px}
+.mini .mb b{display:block;font-size:16px;line-height:1.25}
+.mini .mb span{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin-top:4px}
+.mini .mb em{font-style:normal;color:var(--sky);font-weight:700}
 .tally{display:flex;gap:26px;flex-wrap:wrap}
 .tally div{font-size:14px;color:var(--mute)}
 .tally b{display:block;font-size:34px;line-height:1;color:var(--ink);font-weight:800}
@@ -113,9 +145,12 @@ a{color:inherit}
 <section class="band panel" id="overview">
   <div class="in ov">
     <div class="ovl">
-      <h1>Discovering AI as a pathfinder that keeps the human in the loop.</h1>
+      <div class="hrow">
+        <h1>Discovering AI as a pathfinder that keeps the human in the loop.</h1>
+        <a class="me" href="#about" aria-label="About me"><img src="me.webp" alt="" width="64" height="64"><span>About me <b aria-hidden="true">&rarr;</b></span></a>
+      </div>
       <p class="lead">As a professional in the finance world and an AI enthusiast, it is clear to me that AI has not just come to eliminate roles, but to extend an olive branch of innovation. Here I discover, create tools, and share with my network what I am learning and building.</p>
-      <div class="tally" id="tally"></div>
+      <div class="minis" id="minis" aria-label="Builds"></div>
       <div class="next" id="upnext"></div>
       <div class="mapcard">
         <div class="key"><span><i></i>Finance line</span><span><i class="ai"></i>AI products line</span></div>
@@ -466,7 +501,7 @@ footer small{display:block;margin-top:22px;font-size:13px;color:#8fb0de;max-widt
       <p class="fmsg" role="status"></p>
     </form>
   </div>
-  <div class="in"><small>Pathfinder is the personal work of Desmond Anuku; views are my own. Research on this site is independent and for education, not investment advice.</small></div>
+  <div class="in"><small>Pathfinder is the personal work of Desmond Anuku; views are my own. Research on this site is independent and for education, not investment advice. This site uses Microsoft Clarity to understand how visitors use it (pages, clicks and scrolling); no names are collected.</small></div>
 </footer>
 
 <style>
@@ -597,8 +632,9 @@ const linkBtns = L => [
 
 document.getElementById("brandName").textContent = BRAND;
 const live = BUILDS.filter(b => b.status === "live").length;
-document.getElementById("tally").innerHTML =
-  `<div class="g"><b>${live}</b>${live === 1 ? "build" : "builds"} live</div><div><b>2</b>lines, finance and AI</div><div><b>2</b>weeks per release</div>`;
+document.getElementById("minis").innerHTML = BUILDS.filter(b => b.status === "live").slice().reverse().map(b => `<a class="mini" href="#${b.id}">
+  <span class="mt">${b.shot ? `<img src="${esc(b.shot)}" alt="" width="1760" height="1220" loading="lazy">` : ""}</span>
+  <span class="mb"><b>${esc(b.short)}</b><span>${trackName[b.track]}<em>Read more &rarr;</em></span></span></a>`).join("");
 const nxt = BUILDS.find(b => b.status === "building") || BUILDS.find(b => b.status === "planned");
 const upEl = document.getElementById("upnext");
 upEl.innerHTML = nxt
@@ -809,18 +845,28 @@ function showPanel(name){
     if (a.dataset.tab === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
   if (name === "log" && currentPanel !== "log") animateBoard();
+  if (name !== currentPanel) track("tab_" + name);
   currentPanel = name;
+}
+function track(name){ try { if (window.clarity) window.clarity("event", name); } catch (e) {} }
+{
+  const q = new URLSearchParams(location.search);
+  for (const k of ["utm_source", "utm_medium", "utm_campaign"]) if (q.get(k)) { try { window.clarity && window.clarity("set", k, q.get(k)); } catch (e) {} }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[target=_blank], #pvtry, .pc"); if (!a) return;
+    track(a.id === "pvtry" ? "try_it_here" : a.classList.contains("pc") ? "journey_photo" : "outbound_" + (a.hostname || "link").replace(/[^a-z0-9]/gi, "_"));
+  });
 }
 function showOnly(el){ for (const v of [homeEl, caseEl, writeEl, postEl]) v.hidden = v !== el; }
 function route(){
   const h = decodeURIComponent(location.hash.slice(1));
   const b = byId[h], p = postById[h];
   if (b) {
-    renderCase(b); showOnly(caseEl);
+    renderCase(b); showOnly(caseEl); track("build_" + b.id);
     document.title = b.title + " | " + BRAND;
     window.scrollTo(0, 0);
   } else if (p) {
-    renderPost(p); showOnly(postEl);
+    renderPost(p); showOnly(postEl); track("post_" + p.id);
     document.title = p.title + " | " + BRAND;
     window.scrollTo(0, 0);
   } else if (h === "write" && SETTINGS.guestForm) {

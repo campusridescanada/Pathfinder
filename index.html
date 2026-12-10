@@ -349,7 +349,7 @@ a{color:inherit}
 <section class="band panel" id="about" hidden>
   <div class="in">
     <div class="ahero">
-      <img src="me.webp" alt="Desmond Anuku" width="92" height="92" loading="lazy">
+      <img src="me.webp" alt="Desmond Anuku" width="92" height="92">
       <div>
         <h2>About</h2>
         <p>I was born in West Africa, grew up in Ottawa, and have been building small businesses since I was ten. Today I work on financial products &amp; innovation, and a large part of that work is bringing AI into how products are built, measured and run.</p>
@@ -633,7 +633,7 @@ const linkBtns = L => [
 document.getElementById("brandName").textContent = BRAND;
 const live = BUILDS.filter(b => b.status === "live").length;
 document.getElementById("minis").innerHTML = BUILDS.filter(b => b.status === "live").slice().reverse().map(b => `<a class="mini" href="#${b.id}">
-  <span class="mt">${b.shot ? `<img src="${esc(b.shot)}" alt="" width="1760" height="1220" loading="lazy">` : ""}</span>
+  <span class="mt">${b.shot ? `<img src="${esc(b.shot)}" alt="" width="1760" height="1220">` : ""}</span>
   <span class="mb"><b>${esc(b.short)}</b><span>${trackName[b.track]}<em>Read more &rarr;</em></span></span></a>`).join("");
 const nxt = BUILDS.find(b => b.status === "building") || BUILDS.find(b => b.status === "planned");
 const upEl = document.getElementById("upnext");
@@ -655,7 +655,7 @@ function renderCards(f){
   cardsEl.innerHTML = list.map(b => {
     const on = (b.builds_on || []).map(id => `<a href="#${id}">${esc(byId[id].short)}</a>`).join(", ");
     return `<article class="card ${b.status}">
-      <a class="thumb" href="#${b.id}" aria-label="${esc(b.title)} write-up">${b.shot ? `<img src="${esc(b.shot)}" alt="" width="1760" height="1220" loading="lazy">` : `<span class="tart">${routeArt(b.track)}<span class="cover"><b>${esc(b.title.split(":")[0])}</b></span></span>`}</a>
+      <a class="thumb" href="#${b.id}" aria-label="${esc(b.title)} write-up">${b.shot ? `<img src="${esc(b.shot)}" alt="" width="1760" height="1220">` : `<span class="tart">${routeArt(b.track)}<span class="cover"><b>${esc(b.title.split(":")[0])}</b></span></span>`}</a>
       <div class="stub">
       <div class="top"><span class="pill ${b.status}">${statusName[b.status]}</span><span>${fmt(b.date)}</span></div>
       <h3>${esc(b.title)}</h3>
@@ -708,7 +708,7 @@ document.getElementById("contactl").innerHTML = cl.join("");
 
 /* ---------- Journey ---------- */
 document.getElementById("journey").innerHTML = JOURNEY.map(j => `<li><i class="dot"></i><b>${esc(j.when)}</b><span>${esc(j.text)}</span>${j.photo
-  ? `<figure><button type="button" class="pc" data-src="${esc(j.photo)}" data-cap="${esc(j.caption || j.when)}"><img src="${esc(j.photo)}" alt="${esc(j.caption || j.when)}" loading="lazy" width="720" height="900">${j.caption ? `<span>${esc(j.caption)}</span>` : "<span></span>"}</button></figure>` : ""}</li>`).join("");
+  ? `<figure><button type="button" class="pc" data-src="${esc(j.photo)}" data-cap="${esc(j.caption || j.when)}"><img src="${esc(j.photo)}" alt="${esc(j.caption || j.when)}" width="720" height="900">${j.caption ? `<span>${esc(j.caption)}</span>` : "<span></span>"}</button></figure>` : ""}</li>`).join("");
 {
   const lb = document.getElementById("lb"), close = () => { lb.hidden = true; };
   document.getElementById("journey").addEventListener("click", e => {
@@ -826,7 +826,7 @@ caseEl.addEventListener("click", e => {
     note.textContent = "The in-page preview switches on once this site has its own web address. For now, open the full site.";
     note.hidden = false; return;
   }
-  const frameIn = `<iframe src="${esc(t.dataset.src)}" title="Live preview" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>`;
+  const frameIn = `<iframe src="${esc(t.dataset.src)}" title="Live preview" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>`;
   if (scr.classList.contains("solo")) {
     const w = document.createElement("div"); w.className = "frame";
     w.innerHTML = `<div class="bar"><i></i><i></i><i></i><span>${esc(scr.dataset.host)}</span></div><div class="screen" id="pvscreen">${frameIn}</div>`;

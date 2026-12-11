@@ -87,6 +87,65 @@ sup a{text-decoration:none;font-size:12px;font-weight:700}
 .dl ul{margin:0;padding-left:18px;color:var(--mute);font-size:15.5px}
 .src{font-size:14.5px;color:var(--mute);padding-left:22px}
 .src li{margin:6px 0}
+.rv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:8px}
+@media(max-width:860px){.rv{grid-template-columns:minmax(0,1fr)}}
+.robot-box{--rb-1:#f4f6fa;--rb-2:#dfe5ee;--rb-ore:#b98a3e;--rb-line:#9aa6b6;--accent:#0a2342;--accent-2:#2f6fde;--accent-soft:#dceaff;--surface:#fff;--surface-2:#f2f7fe;--line-strong:#b9c9e0;--ink-2:#4b5f7c;--ink-3:#7a8aa3;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px}
+.robot-box svg{display:block;width:100%;height:auto;max-height:620px}
+.robot-box .body{fill:url(#rbBody);stroke:var(--rb-line);stroke-width:2}
+.robot-box .batt{fill:#1f6b3a;stroke:#2fa05a;stroke-width:2}
+.robot-box .bolt{fill:none;stroke:#e9f7ee;stroke-width:2.5;stroke-linejoin:round}
+.robot-box .gear circle{fill:var(--surface)}
+.robot-box .ground{fill:#e9e2d3;stroke:var(--rb-line)}
+.robot-box .hand{fill:var(--rb-2);stroke:var(--rb-line);stroke-width:2}
+.robot-box .joint{fill:#2f6fde;stroke:var(--surface);stroke-width:3}
+.robot-box .joint-s{fill:var(--rb-2);stroke:var(--rb-line)}
+.robot-box .limb{fill:url(#rbBody);stroke:var(--rb-line);stroke-width:2}
+.robot-box .pin{stroke:var(--accent-2);stroke-width:2}
+.robot-box .visor{fill:#11233b;stroke:var(--rb-line);stroke-width:2}
+.robot-box .eye{fill:#5fd3ff}
+.robot-box .chip{fill:#18324f;stroke:var(--accent-2);stroke-width:2}
+.robot-box .cloud{fill:var(--accent-soft);stroke:var(--accent-2);stroke-width:2}
+.robot-box .wifi{stroke:var(--accent-2);stroke-width:2;stroke-dasharray:3 4}
+.robot-box .ic{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1.5}
+.robot-box .ln{fill:none;stroke:var(--ink-2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.robot-box .ln-f{fill:var(--ink-3)}
+.robot-box .flow{fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:4 4}
+.robot-box .lbl{font-size:12px;fill:var(--ink-2);text-anchor:middle;font-weight:600}
+.robot-box .lbl.in{fill:var(--accent);font-weight:700}
+.robot-box .lbl.sm{font-size:11px}
+.robot-box .rp{cursor:pointer;transition:opacity .2s,filter .2s}
+.robot-box .rp:hover{filter:drop-shadow(0 0 6px var(--accent-2))}
+.robot-box.has-sel .rp:not(.on){opacity:.35}
+.robot-box .rp.on{filter:drop-shadow(0 0 8px var(--accent-2))}
+.robot-box .mk{cursor:pointer}
+.robot-box .mk:focus{outline:none}
+.robot-box .mk:focus-visible .mk-c{stroke:var(--accent-2);stroke-width:4}
+.robot-box .mk-c{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.robot-box .mk.on .mk-c{fill:var(--accent-2)}
+.robot-box .mk text{fill:var(--surface);font-size:12px;font-weight:800;text-anchor:middle;pointer-events:none}
+.np{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;min-height:200px}
+.np-hint{color:var(--mute)}
+.np-top{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.np-n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;flex:none}
+.np-stage{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--sky);font-weight:700}
+.np h3{font-size:21px}
+.np .like{font-style:italic;color:var(--mute);margin:4px 0 10px}
+.np h4{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--sky);margin:14px 0 4px}
+.np p{font-size:15.5px;margin:0}
+.np-nav{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.strip{display:grid;grid-template-columns:1fr 2.4fr 2fr;gap:10px;margin-top:14px}
+@media(max-width:900px){.strip{grid-template-columns:minmax(0,1fr)}}
+.sg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.sg-h b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--sky)}
+.sg-h span{font-size:13px;color:var(--mute)}
+.sg-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chp{display:inline-flex;align-items:center;gap:6px;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 10px 4px 4px;font:inherit;font-size:13px;cursor:pointer;min-height:34px}
+.chp .cn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:12px}
+.chp.on{border-color:var(--sky);background:var(--light);font-weight:700}
+.chp:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
 footer{padding:34px 0 50px;color:var(--mute);font-size:14px}
 </style>
 </head>
@@ -116,8 +175,51 @@ footer{padding:34px 0 50px;color:var(--mute);font-size:14px}
 
 <section id="chain"><div class="in">
 <h2>The robot value chain</h2>
-<p>A robot is built in a long relay. Following the money along it explains the call: the chips at the start of the brain and the service at the end earn the most, while the parts in the middle face price wars.</p>
-<div class="chain"><div class="cg"><h3>Upstream</h3><ol><li><span class="n">1</span><div><b>Raw materials and magnets</b><span>Rare-earth magnets for robot motors. Low margins, and China controls most refining.</span></div></li></ol></div><div class="cg"><h3>Parts</h3><ol><li><span class="n">2</span><div><b>Joints and muscles (actuators)</b><span>Motors and gearboxes. The biggest single cost in a humanoid.</span></div></li><li><span class="n">3</span><div><b>Eyes and touch (sensors)</b><span>Cameras, lidar and force sensors. Healthy margins where software is bundled.</span></div></li><li><span class="n">4</span><div><b>The brain chip (compute)</b><span>The onboard AI computer. The highest-margin layer in the chain.</span></div></li><li><span class="n">5</span><div><b>The mind (AI models and simulation)</b><span>What the robot has learned to do. Big bets, thin revenue so far.</span></div></li><li><span class="n">6</span><div><b>Hands and tools</b><span>Grippers and dexterous hands. Still the hardest unsolved part.</span></div></li><li><span class="n">7</span><div><b>Battery and power</b><span>Commodity-like; scale wins.</span></div></li><li><span class="n">8</span><div><b>Frame and wiring</b><span>Bearings, cables, structure. Low margin, high volume.</span></div></li></ol></div><div class="cg"><h3>Downstream</h3><ol><li><span class="n">9</span><div><b>Robot makers</b><span>Design, assemble and sell the robot.</span></div></li><li><span class="n">10</span><div><b>Installers (system integrators)</b><span>Fit robots into real factories. Labour-heavy, lower margins.</span></div></li><li><span class="n">11</span><div><b>Buyers</b><span>Factories, warehouses, hospitals. Their willingness to pay sets every price upstream.</span></div></li><li><span class="n">12</span><div><b>Service and subscriptions</b><span>Parts, software and robots rented by the month. The best economics in the chain.</span></div></li><li><span class="n">13</span><div><b>Capital and policy</b><span>Investors, tariffs and export rules decide who can build and own robotics.</span></div></li></ol></div></div>
+<p>A robot is built in a long relay, and following the money along it explains the call: the brain chips and the after-sales service earn the most, while the parts in the middle face price wars. Tap a numbered part of the robot to see what that stage does and who makes the money.</p>
+<div class="rv">
+<div class="robot-box" id="robotBox">
+<svg id="robotSvg" viewBox="0 0 460 600" role="group" aria-label="Interactive robot. Each numbered part is a stage of the robotics value chain.">
+ <defs>
+  <linearGradient id="rbBody" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset="1" stop-color="#dfe5ee"/></linearGradient>
+  <pattern id="ore" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="2" fill="#b98a3e"/><circle cx="11" cy="11" r="1.5" fill="#b98a3e"/></pattern>
+ </defs>
+ <!-- capital (bank) top-left -->
+ <g class="rp" data-node="capital" transform="translate(48,46)"><rect x="-30" y="-24" width="60" height="52" rx="8" class="ic"/><path d="M-20 -8 L0 -18 L20 -8 Z" class="ln"/><path d="M-16 -4 v18 M-6 -4 v18 M6 -4 v18 M16 -4 v18 M-22 18 h44" class="ln"/><text y="44" class="lbl">Money &amp; rules</text></g>
+ <!-- software cloud -->
+ <g class="rp" data-node="software" transform="translate(230,44)"><path d="M-62 14 a22 22 0 0 1 8 -40 a30 30 0 0 1 56 -6 a24 24 0 0 1 44 16 a20 20 0 0 1 -4 30 z" class="cloud"/><text y="2" class="lbl in">AI models</text><path d="M0 22 v26" class="wifi"/></g>
+ <!-- head -->
+ <g class="rp" data-node="sensors"><rect x="170" y="92" width="120" height="86" rx="26" class="body"/><rect x="184" y="114" width="92" height="32" rx="16" class="visor"/><circle cx="210" cy="130" r="7" class="eye"/><circle cx="250" cy="130" r="7" class="eye"/><rect x="200" y="156" width="60" height="6" rx="3" class="ln-f"/><circle cx="170" cy="135" r="8" class="body"/><circle cx="290" cy="135" r="8" class="body"/></g>
+ <!-- neck -->
+ <rect x="215" y="178" width="30" height="16" class="joint-s"/>
+ <!-- torso -->
+ <g class="rp" data-node="structure"><rect x="150" y="192" width="160" height="168" rx="28" class="body"/></g>
+ <g class="rp" data-node="compute"><rect x="196" y="212" width="68" height="50" rx="8" class="chip"/><path d="M204 212v-6M216 212v-6M228 212v-6M240 212v-6M252 212v-6M204 262v6M216 262v6M228 262v6M240 262v6M252 262v6" class="pin"/><text x="230" y="242" class="lbl sm" style="fill:#cfe2ff">AI chip</text></g>
+ <g class="rp" data-node="power"><rect x="200" y="284" width="60" height="48" rx="7" class="batt"/><rect x="222" y="278" width="16" height="7" rx="2" class="batt"/><path d="M226 296 l-6 13 h10 l-6 13" class="bolt"/></g>
+ <!-- arms -->
+ <g class="rp" data-node="structure"><rect x="106" y="206" width="38" height="92" rx="18" class="limb" transform="rotate(14 125 210)"/><rect x="316" y="206" width="38" height="92" rx="18" class="limb" transform="rotate(-14 335 210)"/><rect x="82" y="300" width="34" height="84" rx="16" class="limb"/><rect x="344" y="300" width="34" height="84" rx="16" class="limb"/>
+  <rect x="172" y="372" width="42" height="96" rx="18" class="limb"/><rect x="246" y="372" width="42" height="96" rx="18" class="limb"/><rect x="172" y="476" width="42" height="70" rx="16" class="limb"/><rect x="246" y="476" width="42" height="70" rx="16" class="limb"/>
+  <rect x="160" y="540" width="62" height="18" rx="8" class="limb"/><rect x="238" y="540" width="62" height="18" rx="8" class="limb"/></g>
+ <!-- joints (actuators) -->
+ <g class="rp" data-node="actuators"><circle cx="140" cy="214" r="15" class="joint"/><circle cx="320" cy="214" r="15" class="joint"/><circle cx="100" cy="300" r="13" class="joint"/><circle cx="360" cy="300" r="13" class="joint"/><circle cx="193" cy="368" r="14" class="joint"/><circle cx="267" cy="368" r="14" class="joint"/><circle cx="193" cy="472" r="13" class="joint"/><circle cx="267" cy="472" r="13" class="joint"/>
+  <g class="gear"><circle cx="140" cy="214" r="6"/><circle cx="320" cy="214" r="6"/><circle cx="100" cy="300" r="5"/><circle cx="360" cy="300" r="5"/><circle cx="193" cy="368" r="5"/><circle cx="267" cy="368" r="5"/><circle cx="193" cy="472" r="5"/><circle cx="267" cy="472" r="5"/></g></g>
+ <!-- hands -->
+ <g class="rp" data-node="hands"><path d="M84 384 h30 v14 l-6 22 h-6 l2 -18 h-10 l2 18 h-6 l-6 -22 z" class="hand"/><path d="M346 384 h30 v14 l-6 22 h-6 l2 -18 h-10 l2 18 h-6 l-6 -22 z" class="hand"/></g>
+ <!-- ground with ore = materials -->
+ <g class="rp" data-node="materials"><rect x="20" y="562" width="420" height="34" rx="6" class="ground"/><rect x="20" y="562" width="420" height="34" rx="6" fill="url(#ore)"/><text x="230" y="584" class="lbl in sm">rare earths · steel · aluminium</text></g>
+ <!-- downstream icons -->
+ <g class="rp" data-node="oem" transform="translate(48,150)"><rect x="-30" y="-24" width="60" height="52" rx="8" class="ic"/><path d="M-20 18 v-22 l12 8 v-8 l12 8 v-8 l12 8 v-14 h6 v28 z" class="ln-f"/><text y="44" class="lbl">Robot makers</text></g>
+ <g class="rp" data-node="integrators" transform="translate(48,250)"><rect x="-30" y="-24" width="60" height="52" rx="8" class="ic"/><path d="M-16 14 l20 -20 m-4 -6 a8 8 0 1 0 10 10 l-4 -4" class="ln"/><rect x="2" y="2" width="16" height="12" rx="2" class="ln"/><text y="44" class="lbl">Installers</text></g>
+ <g class="rp" data-node="customers" transform="translate(412,150)"><rect x="-30" y="-24" width="60" height="52" rx="8" class="ic"/><path d="M-16 20 v-30 h14 v30 M2 20 v-20 h14 v20 M-20 20 h40" class="ln"/><text y="44" class="lbl">Buyers</text></g>
+ <g class="rp" data-node="service" transform="translate(412,250)"><rect x="-30" y="-24" width="60" height="52" rx="8" class="ic"/><path d="M-12 -2 a13 13 0 0 1 23 -6 m1 -6 v7 h-7 M12 6 a13 13 0 0 1 -23 6 m-1 6 v-7 h7" class="ln"/><text y="44" class="lbl">Service &amp; RaaS</text></g>
+ <!-- flow arrows (decorative) -->
+ <path d="M48 200 v20 M48 300 c0 40 40 60 100 70" class="flow"/><path d="M412 200 v20" class="flow"/>
+ <!-- numbered markers -->
+ <g id="markers"></g>
+</svg></div>
+<div class="np" id="nodePanel"><p class="np-hint">Select a part of the robot, or start at the beginning.</p><button type="button" class="btn" data-go="materials">Start at 1: Raw materials</button></div>
+</div>
+<div class="strip" id="stageStrip"></div>
+<p class="note">The value-chain content was drafted with AI from industry sources such as the IFR, McKinsey and A3, and was not re-checked line by line.</p>
 </div></section>
 
 <section id="coverage"><div class="in">
@@ -180,5 +282,42 @@ footer{padding:34px 0 50px;color:var(--mute);font-size:14px}
 </div></section>
 </main>
 <footer><div class="in">Desmond Anuku &middot; <a href="/">Pathfinder</a></div></footer>
+<script>
+const NODES = [{"id": "materials", "n": 1, "stage": "up", "name": "Raw materials & magnets", "like": "The minerals inside the robot's muscles.", "what": "Robot motors need very strong permanent magnets made from <b>rare-earth</b> metals (mainly neodymium, as NdFeB magnets), plus specialty steel and aluminium. Without magnets, no small, powerful motors \u2014 and no joints.", "money": "Low margins, high leverage: the money is in refining and magnet-making, and China holds both.", "names": "MP Materials (NYSE: MP), USA Rare Earth (Nasdaq: USAR), Lynas (ASX: LYC)", "na": "US is trying to rebuild magnet capacity; Canada's role was not covered in my sources."}, {"id": "actuators", "n": 2, "stage": "mid", "name": "Joints & muscles (actuators)", "like": "The robot's muscles and knee joints.", "what": "An <b>actuator</b> is a joint unit: a motor (the muscle), a gearbox called a <b>reducer</b> (turns fast weak spinning into slow strong turning), sometimes a <b>planetary roller screw</b> (turns spinning into a push), plus bearings and a position sensor. A humanoid has 28\u201344 of them.", "money": "A price war is under way: Leaderdrive grew harmonic-reducer volumes 41% in H1 2025 while its gross margin fell from 38.6% to 29.4%. Good for robot makers, bad for component margins.", "names": "Harmonic Drive Systems (TSE: 6324), Nabtesco (TSE: 6268), Inovance (SZSE: 300124), Schaeffler (FWB: SHA0), Yaskawa (TSE: 6506)", "na": "No large listed US or Canadian reducer maker \u2014 a strategic gap that the Section 232 review flagged for robotics overall."}, {"id": "sensors", "n": 3, "stage": "mid", "name": "Eyes, ears & touch (sensors)", "like": "The robot's eyes, inner ear and fingertips.", "what": "Cameras, depth cameras, <b>lidar</b> (laser range-finders that map a room in 3D), force/torque sensors in the wrists, and tactile skins in the fingers. Industrial robots add machine-vision systems to inspect and locate parts.", "money": "Healthy margins where software is bundled: Hesai's gross margin stayed above 39%; Cognex runs a 35.5% adj. EBITDA margin.", "names": "Cognex (CGNX), Zebra (ZBRA), Hesai (HSAI), Sony (SONY), Keyence (TSE: 6861)", "na": "Strongest US/Canada link in the chain after chips. Kraken (Canada) is the underwater version \u2014 sonar is a robot's eyes at sea."}, {"id": "compute", "n": 4, "stage": "mid", "name": "The brain chip (compute)", "like": "The robot's brain \u2014 the computer that thinks in real time.", "what": "An onboard AI computer that turns sensor data into movement decisions many times per second, without waiting for the internet. Plus small control chips (microcontrollers) in every joint.", "money": "The highest-margin layer: NVIDIA's gross margin was 74.8% in Q3 FY27; its Edge Computing segment (incl. robotics) grew 42% to $8.2bn.", "names": "NVIDIA (NVDA), Qualcomm (QCOM), Infineon (FWB: IFX), Renesas (TSE: 6723), NXP (NXPI)", "na": "The US owns this layer outright \u2014 the clearest American advantage in robotics."}, {"id": "software", "n": 5, "stage": "mid", "name": "The mind (AI models & simulation)", "like": "The robot's know-how \u2014 what it has learned to do.", "what": "<b>Foundation models</b> for robots (often called VLA \u2014 vision-language-action models) learn general skills from huge amounts of video and robot data, so one \"mind\" can run many different bodies. <b>Simulation</b> lets robots practise millions of times in a virtual world before touching a real one.", "money": "Where investors place the biggest bets \u2014 but revenue is still thin. Valuations here are priced on future control of the \"Android of robots\".", "names": "Mostly private: Physical Intelligence, Skild AI, Figure (Helix). Listed exposure via NVIDIA (Isaac/GR00T) and Alphabet", "na": "Pittsburgh (Skild), the Bay Area (Physical Intelligence) and Toronto\u2013Montreal AI institutes (Vector, Mila) are the centres."}, {"id": "hands", "n": 6, "stage": "mid", "name": "Hands & tools (end effectors)", "like": "The robot's hands \u2014 or whatever tool it holds.", "what": "The part that touches the work: two-finger grippers, suction cups, welding torches, screwdrivers \u2014 or a dexterous five-finger hand on a humanoid. Swapping the tool is what lets one robot arm do many jobs.", "money": "Mid margins; value rises with built-in sensing and software.", "names": "Mostly private (Robotiq, Schunk, OnRobot). Listed: Cognex/Zebra for vision-guided picking", "na": "One of Canada's genuine strengths \u2014 Qu\u00e9bec is a gripper and light-arm cluster."}, {"id": "power", "n": 7, "stage": "mid", "name": "Heart (battery & power)", "like": "The robot's heart and stomach \u2014 its energy.", "what": "Battery packs (for mobile robots and humanoids), plus power electronics that feed the motors. Factory arms plug into the wall; anything that walks or drives needs a battery.", "money": "Commodity-like; scale wins.", "names": "CATL (SZSE: 300750), LG Energy Solution (KRX: 373220), Panasonic (TSE: 6752), Infineon (FWB: IFX)", "na": "Limited \u2014 North America imports most cells."}, {"id": "structure", "n": 8, "stage": "mid", "name": "Skeleton & wiring (structure)", "like": "The robot's bones, tendons and nerves.", "what": "The frame (aluminium, magnesium, plastics), bearings that let joints spin smoothly, cables and connectors that carry power and signals.", "money": "Low margins, high volume.", "names": "THK (TSE: 6481), NSK (TSE: 6471), SKF (STO: SKF-B), Timken (TKR)", "na": "Timken (US) supplies bearing steel and bearings; little else at scale."}, {"id": "oem", "n": 9, "stage": "down", "name": "Robot makers (assembly / OEMs)", "like": "The car company that designs and assembles the whole robot.", "what": "An <b>OEM</b> designs the robot, buys or makes the parts above, writes the core control software, assembles, tests and sells it with a brand name.", "money": "Arm makers earn mid margins; vertically integrated specialists (surgical robots) earn the most \u2014 Intuitive's gross margin is 66.6%.", "names": "Fanuc (TSE: 6954), Yaskawa (6506), ABB (SoftBank deal), Teradyne (TER), Intuitive (ISRG), Symbotic (SYM), Tesla (TSLA), Unitree (STAR)", "na": "The US is strong in specialised OEMs (surgical, warehouse) but has no large general-purpose arm maker; Canada has none."}, {"id": "integrators", "n": 10, "stage": "down", "name": "Installers (system integrators)", "like": "The contractor who installs a kitchen around the oven.", "what": "A robot arrives as a bare arm. A <b>system integrator</b> designs the work cell, adds the tools, fences, safety sensors, conveyors and programming, then gets it running in the customer's plant.", "money": "Labour-heavy, lower margins: ATS earned an 8.6% adjusted operating margin in Q2 FY27, vs 30%+ for component and software leaders.", "names": "ATS (TSX: ATS), Rockwell (ROK), Siemens (FWB: SIE)", "na": "Canada's biggest listed robotics-related business sits here, not in robot making."}, {"id": "customers", "n": 11, "stage": "down", "name": "Buyers (end markets)", "like": "The shoppers \u2014 who actually pays for robots, and why.", "what": "Factories (cars, electronics, batteries, food), warehouses and retailers, hospitals, farms, and increasingly homes (lawn mowers, vacuums).", "money": "Customers keep the productivity gains; their willingness to pay sets every price upstream.", "names": "Walmart, Amazon, auto OEMs, hospitals", "na": "North American orders rose 24.8% in units in Q3 2026."}, {"id": "service", "n": 12, "stage": "down", "name": "After-sales, service & robots-as-a-subscription", "like": "The printer-ink business: the money keeps coming after the sale.", "what": "Spare parts, maintenance, software updates, consumable tools \u2014 and <b>RaaS</b> (robots-as-a-service), where the customer rents the robot by the month instead of buying it.", "money": "The best economics in the chain: recurring, high-margin and sticky. This is why I prefer installed-base owners.", "names": "Intuitive (ISRG), Symbotic (SYM, software & service), Rockwell (ROK, ARR)", "na": "US companies lead in monetising the installed base."}, {"id": "capital", "n": 13, "stage": "down", "name": "Money & rules (capital & policy)", "like": "The bank and the referee.", "what": "Venture capital, stock markets, government subsidies, tariffs, export controls and takeover reviews decide who can build, sell and own robotics companies.", "money": "Bankers earn fees on carve-outs, cross-border deals and equity raises (see Deals).", "names": "See Deals tab", "na": "Canada uses bought deals for growth companies (Kraken's C$402.5M)."}];
+const MARK_POS={capital:[78,22],software:[290,20],sensors:[296,100],compute:[270,212],power:[268,290],structure:[152,250],actuators:[118,200],hands:[78,418],materials:[30,566],oem:[78,126],integrators:[78,226],customers:[442,126],service:[442,226]};
+(function(){
+  const box = document.getElementById('robotBox'), panel = document.getElementById('nodePanel'), strip = document.getElementById('stageStrip');
+  const NS = 'http://www.w3.org/2000/svg', mk = document.getElementById('markers');
+  const STAGE = {up:'Inputs', mid:'Inside the robot', down:'After the factory'};
+  NODES.forEach(nd => {
+    const p = MARK_POS[nd.id]; if (!p) return;
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'mk'); g.setAttribute('data-node', nd.id); g.setAttribute('transform', 'translate(' + p[0] + ',' + p[1] + ')');
+    g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', nd.n + '. ' + nd.name);
+    const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '11'); c.setAttribute('class', 'mk-c');
+    const t = document.createElementNS(NS, 'text'); t.setAttribute('dy', '0.35em'); t.textContent = nd.n;
+    g.append(c, t); mk.append(g);
+  });
+  const groups = [['up','1. Inputs','Raw materials'],['mid','2. Inside the robot','Parts and brains'],['down','3. After the factory','Build, install, sell, service, fund']];
+  strip.innerHTML = groups.map(([st, h, sub]) => '<div class="sg"><div class="sg-h"><b>' + h + '</b><span>' + sub + '</span></div><div class="sg-chips">' +
+    NODES.filter(n => n.stage === st).map(n => '<button type="button" class="chp" data-node="' + n.id + '"><span class="cn">' + n.n + '</span>' + n.name.replace(/&/g,'&amp;') + '</button>').join('') + '</div></div>').join('');
+  function select(id, scroll){
+    const i = NODES.findIndex(n => n.id === id); if (i < 0) return; const nd = NODES[i], prev = NODES[i-1], next = NODES[i+1];
+    document.querySelectorAll('#robotBox [data-node], #stageStrip .chp').forEach(el => el.classList.toggle('on', el.dataset.node === id));
+    box.classList.add('has-sel');
+    panel.innerHTML = '<div class="np-top"><span class="np-n">' + nd.n + '</span><div><div class="np-stage">' + STAGE[nd.stage] + '</div><h3>' + nd.name.replace(/&/g,'&amp;') + '</h3></div></div>' +
+      '<p class="like">' + nd.like + '</p><h4>What it is</h4><p>' + nd.what + '</p><h4>Who makes the money</h4><p>' + nd.money + '</p>' +
+      '<h4>Listed names to know</h4><p>' + nd.names + '</p><h4>US and Canada angle</h4><p>' + nd.na + '</p>' +
+      '<div class="np-nav">' + (prev ? '<button type="button" class="btn ghost" data-go="' + prev.id + '">&larr; ' + prev.n + '</button>' : '<span></span>') +
+      (next ? '<button type="button" class="btn" data-go="' + next.id + '">' + next.n + '. ' + next.name.replace(/&/g,'&amp;') + ' &rarr;</button>' : '<a class="btn" href="#coverage">See the 16 calls &rarr;</a>') + '</div>';
+    if (scroll && window.innerWidth < 860) panel.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  document.addEventListener('click', e => {
+    const go = e.target.closest('[data-go]'); if (go) { select(go.dataset.go, false); return; }
+    const el = e.target.closest('#robotBox [data-node], #stageStrip [data-node]'); if (el) select(el.dataset.node, true);
+  });
+  box.addEventListener('keydown', e => { const el = e.target.closest('[data-node]'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(el.dataset.node, true); } });
+})();
+</script>
 </body>
 </html>

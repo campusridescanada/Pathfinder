@@ -1002,7 +1002,7 @@ if (svg) mapObs.observe(svg);
 /* ---------- Edit mode wiring ---------- */
 const strip = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.trim(); };
 const EDIT_OK = !location.hostname || /(^|\.)claude(usercontent)?\.(ai|com)$|claudeusercontent|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-if (!EDIT_OK) { const eb = document.getElementById("ebar"); if (eb) eb.remove(); }
+if (!EDIT_OK) { const eb = document.getElementById("ebar"); if (eb) { eb.hidden = true; eb.setAttribute("aria-hidden", "true"); eb.style.display = "none"; } }
 function setEditing(on){
   if (on && !EDIT_OK) return;
   document.body.classList.toggle("editing", on);

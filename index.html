@@ -190,7 +190,7 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
       <p class="lead">As a finance and public service professional, I&#39;ve spent many hours building streamlined workflows and financial modelling tools with AI, and one thing keeps getting clearer: artificial intelligence works less like a replacement for people and more like a pathfinder, clearing the way so the human can do more. AI keeps changing how work gets done, so welcome to Pathfinder: this site is my working repository, where I discover, build, automate and innovate, and share what I learn.</p>
       <div class="focus" aria-label="What I work on">
         <div><b>Equity research</b></div>
-        <div><b>Shipping and delivery</b></div>
+        <div><b>Agentic workflows</b></div>
         <div><b>Financial modelling</b></div>
         <div><b>AI governance and product management</b></div>
       </div>
@@ -378,7 +378,7 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
 .stops li:last-child .dot{background:var(--sky);border-color:var(--sky)}
 .stops li b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
 .stops figure{margin:16px 0 8px;max-width:230px}
-.pc{display:block;width:100%;padding:8px 8px 0;background:#fff;border:0;border-radius:4px;box-shadow:0 10px 24px -10px rgba(10,35,66,.45),0 1px 2px rgba(10,35,66,.2);transform:rotate(-2.5deg);transition:transform .25s;cursor:zoom-in;font:inherit;text-align:left}
+.pc{display:block;width:100%;padding:8px;background:#fff;border:0;border-radius:4px;box-shadow:0 10px 24px -10px rgba(10,35,66,.45),0 1px 2px rgba(10,35,66,.2);transform:rotate(-2.5deg);transition:transform .25s;cursor:zoom-in;font:inherit;text-align:left}
 .stops li:nth-child(even) .pc{transform:rotate(2deg)}
 .pc:hover,.pc:focus-visible{transform:rotate(0) translateY(-4px)}
 .pc:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
@@ -410,6 +410,12 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
         <h2>About</h2>
         <p>I was born in West Africa, grew up in Ottawa, and have been building small businesses since I was ten. Today I work on financial products &amp; innovation, and a large part of that work is bringing AI into how products are built, measured and run.</p>
         <p>Pathfinder is where I do that in the open: research I can stand behind, an app I shipped, and an honest note on what AI did and what I did. A pathfinder goes first so others can follow; that is the kind of leader I want to be. Projects here are personal work, not my employer's.</p>
+        <div class="focus" aria-label="What I work on">
+          <div><b>Equity research</b></div>
+          <div><b>Agentic workflows</b></div>
+          <div><b>Financial modelling</b></div>
+          <div><b>AI governance and product management</b></div>
+        </div>
       </div>
     </div>
     <div class="stopsw">
@@ -776,14 +782,14 @@ document.getElementById("contactl").innerHTML = cl.join("");
 document.getElementById("journey").innerHTML = JOURNEY.map(j => `<li><i class="dot"></i><b>${esc(j.when)}</b><span>${esc(j.text)}</span>${j.photos
   ? `<figure><div class="pc pcm">${j.photos.map(p => `<button type="button" class="pct" data-src="${esc(p.src)}" data-cap="${esc(p.caption)}" aria-label="${esc(p.caption)}"><img src="${esc(p.src)}" alt="${esc(p.caption)}" style="object-position:${esc(p.pos || "50% 50%")}"></button>`).join("")}<span>${esc(j.caption || "")}</span></div></figure>`
   : j.photo
-  ? `<figure><button type="button" class="pc" data-src="${esc(j.photo)}" data-cap="${esc(j.caption || j.when)}"><img src="${esc(j.photo)}" alt="${esc(j.caption || j.when)}" width="720" height="900">${j.caption ? `<span>${esc(j.caption)}</span>` : "<span></span>"}</button></figure>` : ""}</li>`).join("");
+  ? `<figure><button type="button" class="pc" data-src="${esc(j.photo)}" data-cap="${esc(j.caption || j.when)}"><img src="${esc(j.photo)}" alt="${esc(j.caption || j.when)}" width="720" height="900"></button></figure>` : ""}</li>`).join("");
 {
   const lb = document.getElementById("lb"), close = () => { lb.hidden = true; };
   document.getElementById("journey").addEventListener("click", e => {
     const b = e.target.closest(".pct, button.pc"); if (!b) return;
     document.getElementById("lbimg").src = b.dataset.src;
     document.getElementById("lbimg").alt = b.dataset.cap;
-    document.getElementById("lbcap").textContent = b.dataset.cap;
+    document.getElementById("lbcap").textContent = "";
     lb.hidden = false; document.getElementById("lbx").focus();
   });
   document.getElementById("lbx").addEventListener("click", close);

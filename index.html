@@ -184,7 +184,7 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
     <aside class="ovr">
       <a class="mecard" href="#about">
         <img src="me.webp" alt="Desmond Anuku" width="132" height="132">
-        <div><small>About me</small><b>Desmond Anuku</b><span>Financial Product &amp; Innovation Lead. Researcher, fintech developer and automator, based in Ottawa.</span><em>My story and journey <i aria-hidden="true">&rarr;</i></em></div>
+        <div><small>About me</small><b>Desmond Anuku</b><span>Senior Associate, Financial Product &amp; Innovation Lead. Researcher, fintech developer and automator, based in Ottawa.</span><em>My story and journey <i aria-hidden="true">&rarr;</i></em></div>
       </a>
       <details class="board mdrop" id="mdrop">
         <summary><span class="mlab">Milestones</span><span class="mlast" id="mlast"></span><svg class="chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
@@ -595,8 +595,8 @@ const POSTS = [
    sections: {h, p} for a paragraph, {h, list} for bullets, {h, steps} for numbered, call:true for a big statement */
 const BUILDS = [
   {id:"campus-rides", short:"Campus Rides", title:"Campus Rides", track:"ai", status:"live", date:"2026-09",
-   summary:"With Claude as a support engineer, I built this ride-sharing app for students and groups commuting to the same place: drivers post the trips they are already taking, and riders search nearby and book a seat. Here I learnt the nitty-gritty of working with AI, integrating APIs and all the dirty work needed to build an app.",
-   points:["Live and hosted on Netlify","Started on Base44, then rebuilt the hard way with Claude","Tested with OpenAI models and Cohere's North"],
+   summary:"My first launch. With Claude as a support engineer, I built and shipped a ride-sharing app for students and groups commuting to the same place: drivers post the trips they are already taking, and riders search nearby and book a seat. It is early, with a handful of users, but it taught me the nitty-gritty of shipping a product: integrating APIs, wiring up a backend and hosting, testing, and fixing what broke after launch.",
+   points:["Shipped end to end: product, maps, backend and hosting","Moved off a no-code builder into code I own","Tested with OpenAI models and Cohere's North, then fixed what broke after launch"],
    stack:["React","Supabase","Claude","Netlify","Geoapify","IONOS (domain)","OpenAI (QA)","Cohere North (QA)","Base44 (first version)"],
    links:{live:"https://campus-rides-97o3.netlify.app/"}, embed:true, shot:"campus-rides.webp",
    sections:[
@@ -630,7 +630,7 @@ const JOURNEY = [
   {when:"Age 10", text:"Made and sold handbags in West Africa: a pivotal start to my journey into entrepreneurship, creativity and innovation.", photo:"journey/age10.webp", caption:"Age 10, West Africa"},
   {when:"Age 16", text:"Invest Ottawa Summer Company award for an online sneaker business.", photo:"journey/age16.webp", caption:"With Jim Watson, then Mayor of Ottawa"},
   {when:"University", text:"Founded a nonprofit teaching students how economic policy affects them. Interned in finance, worked as an epidemiology analyst with the Ottawa Hospital Research Institute (OHRI), and was published as the lead author of a study.", photo:"journey/university.webp", caption:"Meeting Justin Trudeau, then Prime Minister"},
-  {when:"Now", text:"Financial Product & Innovation Lead at a Canadian export finance Crown corporation. Now an ever-growing researcher, fintech developer and automator, and the writer behind Pathfinder.", photo:"journey/now.webp", caption:"Finance & Technology Professional"}
+  {when:"Now", text:"Senior Associate, Financial Product & Innovation Lead at a Canadian export finance Crown corporation. Now an ever-growing researcher, fintech developer and automator, and the writer behind Pathfinder.", photo:"journey/now.webp", caption:"Finance & Technology Professional"}
 ];
 /* Dated entries for the build log; newest first is automatic */
 const LOG = [

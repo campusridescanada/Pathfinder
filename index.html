@@ -6,6 +6,15 @@
 <title>Pathfinder by Desmond Anuku</title>
 <meta name="claude:search" content="A personal portfolio website for building AI tools and finance research in public, laid out like a journey app. Tabs switch between a home page with the latest builds and milestones, boarding-pass cards for each build, a milestones timeline that links to each project, a blog with email alerts, and an About page with the owner's journey as train stops. Dark blue and light blue, like a transit or flight app.">
 <meta name="description" content="Desmond Anuku, a finance professional, shares what he discovers, builds and automates with AI: sector research, financial models and live tools.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pathfinder">
+<meta property="og:title" content="Desmond Anuku | Pathfinder">
+<meta property="og:description" content="A finance professional sharing what he discovers, builds and automates with AI: sector research, financial models and live tools.">
+<meta property="og:url" content="https://pathfinder-desmond.netlify.app/">
+<meta property="og:image" content="https://pathfinder-desmond.netlify.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Desmond Anuku, Pathfinder: Discover where AI and finance meet, with me.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230a2342%22/%3E%3Cpath d=%22M7.69 22.00A9.6 9.6 0 0 1 10.09 9.64 M21.91 9.64A9.6 9.6 0 0 1 24.31 22.00 M19.28 26.22A9.6 9.6 0 0 1 12.72 26.22%22 fill=%22none%22 stroke=%22%237fb2ff%22 stroke-width=%221.9%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M16 7.2L22.6 25.2L16 21.4L9.4 25.2Z M16 7.2V21.4%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2216%22 cy=%223.9%22 r=%221.25%22 fill=%22%237fb2ff%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -103,6 +112,7 @@ a{color:inherit}
 .mdrop .bhd,.mdrop .row{grid-template-columns:5.4em minmax(0,1fr) auto}
 .mdrop .bhd span:nth-child(3),.mdrop .row .ln{display:none}
 @media(min-width:981px){.hrow .me{display:none}}
+@media(max-width:980px){.mecard{grid-template-columns:minmax(0,1fr)}.mecard img{display:none}}
 @media(max-width:980px){.ov{grid-template-columns:minmax(0,1fr)}}
 .ovl{display:grid;gap:18px;align-content:start}
 .ov h1{font-size:clamp(36px,4.4vw,56px);line-height:1.04}
@@ -190,7 +200,7 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
         <summary><span class="mlab">Milestones</span><span class="mlast" id="mlast"></span><svg class="chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="bhd"><span>Date</span><span>Milestone</span><span>Project</span><span>Status</span></div>
         <div id="board-mini"></div>
-        <div class="more"><span>Next milestone in about two weeks</span><a href="#log">All milestones &rarr;</a></div>
+        <div class="more"><span>Newest first</span><a href="#log">All milestones &rarr;</a></div>
       </details>
     </aside>
   </div>
@@ -262,14 +272,13 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
       <header><h2>Milestones</h2><span>Everything shipped so far. Select one to open its project.</span></header>
       <div class="bhd"><span>Date</span><span>Milestone</span><span>Project</span><span>Status</span></div>
       <div id="board-full"></div>
-      <div class="more"><span>Next milestone in about two weeks</span></div>
     </div>
     <div class="rules">
       <h3>How Pathfinder runs</h3>
       <ol>
         <li><b>1</b><span><strong>A release every two weeks.</strong> I build on or innovate from what I already have here, create more sector and equity research, or publish a short blog written with an industry professional.</span></li>
         <li><b>2</b><span><strong>Everything is live.</strong> A working link, the code where it can be shared, and a write-up.</span></li>
-        <li><b>3</b><span><strong>Builds compound.</strong> Later tools reuse the models, data and agents of earlier ones.</span></li>
+        <li><b>3</b><span><strong>Builds should compound.</strong> My aim is for later work to reuse the models, data and lessons of earlier builds.</span></li>
         <li><b>4</b><span><strong>What broke is part of the write-up.</strong> I'll try to share my failures as much as my successes.</span></li>
       </ol>
       <p class="rnote">If something doesn't work, please share it with me. Learning is continuous. <a href="#contact">Tell me &rarr;</a></p>
@@ -323,7 +332,7 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
       <aside class="bside">
         <div class="sub">
           <h3>Interested in hearing what industry leaders have to say via Pathfinder?</h3>
-          <p>Set up an alert and get an email when a new piece goes up. Unsubscribe any time.</p>
+          <p>Leave your email and I&#39;ll write when a new piece goes up. Emails come from me, Desmond Anuku, and each one will include a way to unsubscribe.</p>
           <form name="subscribe" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="nf" data-ok="Your alert is set. Thanks for following along.">
             <input type="hidden" name="form-name" value="subscribe">
             <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -394,11 +403,11 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
       <div>
         <h2>About</h2>
         <p>I was born in West Africa, grew up in Ottawa, and have been building small businesses since I was ten. Today I work on financial products &amp; innovation, and a large part of that work is bringing AI into how products are built, measured and run.</p>
-        <p>Pathfinder is where I do that in the open: tools that read filings, model companies and automate analyst work, with the checks a real institution would need before trusting them. A pathfinder goes first so others can follow; that is the kind of leader I want to be. Projects here are personal work, not my employer's.</p>
+        <p>Pathfinder is where I do that in the open: research I can stand behind, an app I shipped, and an honest note on what AI did and what I did. A pathfinder goes first so others can follow; that is the kind of leader I want to be. Projects here are personal work, not my employer's.</p>
       </div>
       <div class="focus">
         <div><b>Equity research</b><span>Sector initiations, three-year models, valuation and comps.</span></div>
-        <div><b>Agentic workflows</b><span>Multi-agent systems that do analyst work end to end.</span></div>
+        <div><b>Shipping and delivery</b><span>Taking a tool from idea to launch, getting it into people&#39;s hands, then fixing what breaks.</span></div>
         <div><b>Financial modelling</b><span>Building models and the fintech tools behind them: calculation engines, automated reporting and tools that make analysis faster to run and easier to check.</span></div>
         <div><b>AI governance and product management</b><span>Shipping AI into real workflows responsibly, with the right controls, and measuring the result.</span></div>
       </div>
@@ -447,7 +456,7 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
 .pn a b{font-size:17px}
 .pn a.r{text-align:right;margin-left:auto}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center}
-@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}.cgrid>.pv{order:-1}}
 .pv{margin:0;display:grid;gap:12px}
 .frame{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(10,35,66,.5)}
 .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1.5px solid var(--ink)}
@@ -479,7 +488,7 @@ a.row:focus-visible{outline:3px solid #7fb2ff;outline-offset:-2px}
     <p class="clede">Short pieces on finance or AI, about 150 to 800 words. I review every submission before anything is published, and I may edit lightly for length and clarity.</p>
   </div></div>
   <div class="band"><div class="in wgrid">
-    <form name="guest-post" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="nf" id="f-guest" data-ok="Thank you. Your piece is in, and I'll be in touch by email.">
+    <form name="guest-post" method="POST" netlify-honeypot="bot-field" class="nf" id="f-guest" data-ok="Thank you. Your piece is in, and I'll be in touch by email.">
       <input type="hidden" name="form-name" value="guest-post">
       <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <div class="two">
@@ -530,7 +539,7 @@ footer small{display:block;margin-top:22px;font-size:13px;color:#8fb0de;max-widt
     <div class="cl" id="contactl"></div>
   </div>
   <div class="in" id="contactform" hidden>
-    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="nf cform" data-ok="Thanks. Your message is on its way to me.">
+    <form name="contact" method="POST" netlify-honeypot="bot-field" class="nf cform" data-ok="Thanks. Your message is on its way to me.">
       <input type="hidden" name="form-name" value="contact">
       <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <div class="two">
@@ -579,7 +588,8 @@ const CONTACT = {linkedin:"https://www.linkedin.com/in/desmond-anuku", github:""
 /* Turn on the email contact form in the footer (messages arrive in Netlify Forms) */
 const SETTINGS = {contactForm:false, guestForm:false};
 /* guestForm:false  writers pitch you on LinkedIn and you forward accepted pieces to be posted
-   guestForm:true   the Write for Pathfinder page and its submission form go live (submissions land in Netlify Forms) */
+   guestForm:true   the Write for Pathfinder page and its submission form go live (submissions land in Netlify Forms)
+   When switching a form on, also add data-netlify="true" back to its <form> tag so Netlify accepts submissions. */
 
 /* ---------- Blog posts: add one object per post ----------
    id must start with "post-"; guest:true for guest writers; body is a list of paragraphs */
@@ -610,7 +620,7 @@ const BUILDS = [
     {h:"Next", p:"Make it installable as a phone app."}
    ]},
   {id:"robotics", short:"Robotics Sector Initiation / Equity Research", title:"Robotics & Automation: Deployments over Demos", track:"finance", status:"live", date:"2026-11",
-   summary:"A sector note I directed on 16 North American robotics companies, built with AI, with deep dives on NVIDIA and MDA Space. It says plainly what I did, what AI did and how it was checked. I believe this is where equity research, sector initiations and M&A-style presentations are heading.",
+   summary:"A sector note on 16 North American robotics companies, built with AI support, with deep dives on NVIDIA and MDA Space. I did the research and the valuations, and the note says plainly what AI did and how it was checked. I believe this is where equity research, sector initiations and M&A-style presentations are heading.",
    points:["10 US and 6 Canadian companies, each rated with a 12-month price target","Deep dives on NVIDIA and MDA Space, with headline facts checked against company filings","A clear split of what I did, what AI did and how it was checked"],
    stack:["Claude","Company filings and releases","Three-year forecasts","DCF","EV/EBITDA comps","Scenario analysis","HTML"],
    stats:[["16","companies rated: 10 US and 6 Canadian"],["2","deep dives checked against company filings"],["50/50","DCF and peer-multiple blend behind each price target"]],
@@ -618,8 +628,8 @@ const BUILDS = [
    sections:[
     {h:"Why I built it", p:"The real value of AI goes beyond the chatbot. It is in what AI powers out in the real world, and that is why I moved toward robotics. Growing up, I loved robots, so this is a cool place for me to share what I know. Building it gave me real experience in sector research, and it has woken an interest in understanding industries in much more depth."},
     {h:"The call", call:true, p:"Own the robots that are already working and earning repeat revenue, and the chips and sensors that make them smarter. Avoid paying today for robots that ship tomorrow."},
-    {h:"How I built it", p:"I chose robotics, the thesis and the 16 companies: 10 US companies, because North America is leading this industry, and 6 Canadian companies, because go Canada, we the North. Claude gathered the figures from more than 150 sources, built the models and drafted most of the text and code. I reviewed and edited what it produced."},
-    {h:"Who did what", list:["Me: the sector, the thesis, the 16 companies, what the report should be, and reviewing and editing the writing","AI: gathering figures and sources, building the models, valuations and ratings, and drafting the text and code","Checking: the headline facts in both deep dives were re-checked against the companies' own releases and filings before publishing"]},
+    {h:"How I built it", p:"I chose robotics, the thesis and the 16 companies: 10 US companies, because North America is leading this industry, and 6 Canadian companies, because go Canada, we the North. I skimmed, and read in depth, more than 150 sources, then did the valuation for each company: a three-year forecast, a DCF and trading comps, ending in a rating and a 12-month price target. Claude helped me pull figures together, write the code and draft the text, and I reviewed and edited what it produced."},
+    {h:"Who did what", list:["Me: the sector, the thesis, the 16 companies, reading the sources, the valuations and price targets, and reviewing and editing the writing","AI: helping pull figures together with citations, writing the code, and drafting text that I then edited","Checking: the headline facts in both deep dives were re-checked against the companies' own releases and filings before publishing"]},
     {h:"Why I cut it down", p:"The first version ran to 11 sections and roughly 35,000 words, with a full model for every company, a world map, a deals screen and a glossary. It was impressive, but it was more than I could stand behind as my own work. So I cut it to the call, the coverage table, the value chain and two deep dives I can defend. Keeping the human in the loop also means knowing when to say no to more output."},
     {h:"The future of sector initiation", p:"An initiating coverage report from a bank often runs 50 to 100 pages or more, and an investment banking analyst might instead build a deck on potential M&A candidates. Today people want efficiency. This does not aim to eliminate the equity researcher's job. It streamlines it, so one analyst can do more for an investment banking firm."},
     {h:"What it streamlines", list:["Initiating coverage: a Buy, Hold or Sell rating and a 12-month price target for all 16 companies, in one table","The industry primer: an interactive robot that walks through the value chain, from raw materials to after-sales service, in plain English","Deep dives: the case, how the target is built, bear, base and bull scenarios, risks and what to watch"]},
@@ -673,6 +683,7 @@ const linkBtns = L => [
   L.writeup ? `<a class="btn alt" href="${esc(L.writeup)}" target="_blank" rel="noopener">Post ${arrow}</a>` : ""
 ].join("");
 
+if (BUILDS.length < 4) for (const f of document.querySelectorAll("#chips [data-f]")) f.hidden = true;
 document.getElementById("brandName").textContent = BRAND;
 const live = BUILDS.filter(b => b.status === "live").length;
 document.getElementById("minis").innerHTML = BUILDS.filter(b => b.status === "live").slice().reverse().map(b => `<a class="mini" href="#${b.id}">
@@ -905,19 +916,20 @@ function track(name){ try { if (window.clarity) window.clarity("event", name); }
   });
 }
 function showOnly(el){ for (const v of [homeEl, caseEl, writeEl, postEl]) v.hidden = v !== el; }
+function markTab(name){ for (const a of document.querySelectorAll(".tabs a")) { if (a.dataset.tab === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); } }
 function route(){
   const h = decodeURIComponent(location.hash.slice(1));
   const b = byId[h], p = postById[h];
   if (b) {
-    renderCase(b); showOnly(caseEl); track("build_" + b.id);
+    renderCase(b); showOnly(caseEl); markTab("builds"); currentPanel = ""; track("build_" + b.id);
     document.title = b.title + " | " + BRAND;
     window.scrollTo(0, 0);
   } else if (p) {
-    renderPost(p); showOnly(postEl); track("post_" + p.id);
+    renderPost(p); showOnly(postEl); markTab("blog"); currentPanel = ""; track("post_" + p.id);
     document.title = p.title + " | " + BRAND;
     window.scrollTo(0, 0);
   } else if (h === "write" && SETTINGS.guestForm) {
-    showOnly(writeEl);
+    showOnly(writeEl); markTab("blog"); currentPanel = "";
     document.title = "Write for " + BRAND;
     window.scrollTo(0, 0);
   } else {
@@ -973,7 +985,10 @@ if (svg) mapObs.observe(svg);
 
 /* ---------- Edit mode wiring ---------- */
 const strip = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.trim(); };
+const EDIT_OK = !location.hostname || /(^|\.)claude(usercontent)?\.(ai|com)$|claudeusercontent|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+if (!EDIT_OK) { const eb = document.getElementById("ebar"); if (eb) eb.remove(); }
 function setEditing(on){
+  if (on && !EDIT_OK) return;
   document.body.classList.toggle("editing", on);
   for (const el of document.querySelectorAll("[data-o]")) el.contentEditable = on ? "true" : "false";
   if (!on) document.getElementById("eout").classList.remove("on");
